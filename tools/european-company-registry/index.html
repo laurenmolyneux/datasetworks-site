@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Company Registry Search: France, Norway, Finland | Dataset Works</title><meta name="description" content="Search official company registers of France (SIRENE/RNE), Norway (Brønnøysund) and Finland (PRH/YTJ) in one clean table. Look up by ID or search by name, indust"><link rel="canonical" href="https://datasetworks.dev/tools/european-company-registry/">
-<meta property="og:title" content="Company Registry Search: France, Norway, Finland | Dataset Works"><meta property="og:description" content="Search official company registers of France (SIRENE/RNE), Norway (Brønnøysund) and Finland (PRH/YTJ) in one clean table. Look up by ID or search by name, indust"><meta property="og:site_name" content="Dataset Works">
+<title>Company Registry Search: France, Norway, Finland + Global LEI | Dataset Works</title><meta name="description" content="Search official company registers of France (SIRENE/RNE), Norway (Brønnøysund) and Finland (PRH/YTJ), plus the worldwide GLEIF LEI register (200+ countries), in"><link rel="canonical" href="https://datasetworks.dev/tools/european-company-registry/">
+<meta property="og:title" content="Company Registry Search: France, Norway, Finland + Global LEI | Dataset Works"><meta property="og:description" content="Search official company registers of France (SIRENE/RNE), Norway (Brønnøysund) and Finland (PRH/YTJ), plus the worldwide GLEIF LEI register (200+ countries), in"><meta property="og:site_name" content="Dataset Works">
 <meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
 <header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
-<main><section class="hero"><h1>Company Registry Search: France, Norway, Finland</h1><p>Search official company registers of France (SIRENE/RNE), Norway (Brønnøysund) and Finland (PRH/YTJ) in one clean table. Look up by ID or search by name, industry code, postcode and registration date. Company-level data only.</p>
+<main><section class="hero"><h1>Company Registry Search: France, Norway, Finland + Global LEI</h1><p>Search official company registers of France (SIRENE/RNE), Norway (Brønnøysund) and Finland (PRH/YTJ), plus the worldwide GLEIF LEI register (200+ countries), in one clean table. Look up by ID or LEI, or search by name, country, industry, postcode and registration date. Company-level data only.</p>
 <p><a class="btn" href="https://apify.com/datasetworks/european-company-registry" rel="sponsored">Try it on Apify</a> <span class="price">$1.50 per 1,000 company records</span></p></section>
-<article><p><strong>Look up and list companies from three official national company registers, France, Norway and Finland, in one clean table.</strong></p>
-<p>Search by company name, look up exact registry IDs, or build lists of companies by industry code, postcode and registration date. Every company comes back with the same fields whatever the country: registry ID, VAT number, legal form, status, industry code, incorporation date, address, employee band and website. No API keys, no scraping of web pages: only the registers' own open-data APIs.</p>
+<article><p><strong>Look up and list companies from three official national company registers (France, Norway, Finland) and the worldwide GLEIF LEI register (2.9M+ legal entities in 200+ countries) in one clean table.</strong></p>
+<p>Search by company name, look up exact registry IDs or LEIs, or build lists of companies by industry code, postcode and registration date. Every company comes back with the same fields whatever the country: registry ID, VAT number, legal form, status, industry code, incorporation date, address, employee band and website. No API keys, no scraping of web pages: only the registers' own open-data APIs.</p>
 <h2>Sample output</h2>
 <table>
 <thead>
@@ -56,9 +56,20 @@
 <td>ESPOO</td>
 <td></td>
 </tr>
+<tr>
+<td>IN</td>
+<td>335800E6C75YGSGD5T66</td>
+<td>TATA STEEL LIMITED</td>
+<td>Public Limited Company</td>
+<td>active</td>
+<td></td>
+<td>1907-08-25</td>
+<td>MUMBAI</td>
+<td></td>
+</tr>
 </tbody>
 </table>
-<p>Each row also has <code>registry</code>, <code>branchId</code> (French head-office SIRET), <code>vatId</code>, <code>otherNames</code> (trade names and former names), <code>legalFormCode</code>, <code>industryDescription</code>, <code>industryCodeSystem</code>, <code>closedDate</code>, <code>street</code>, <code>postalCode</code>, <code>region</code>, <code>companySize</code> (France: SME / Mid-size / Large), <code>establishments</code>, <code>website</code>, <code>marketingOptOut</code> (France), <code>latitude</code>/<code>longitude</code> (France), <code>registryUrl</code> and <code>lastUpdated</code>.</p>
+<p>Each row also has <code>registry</code>, <code>branchId</code> (French head-office SIRET), <code>vatId</code>, <code>otherNames</code> (trade names and former names), <code>legalFormCode</code>, <code>industryDescription</code>, <code>industryCodeSystem</code>, <code>closedDate</code>, <code>street</code>, <code>postalCode</code>, <code>region</code>, <code>companySize</code> (France: SME / Mid-size / Large), <code>establishments</code>, <code>website</code>, <code>marketingOptOut</code> (France), <code>latitude</code>/<code>longitude</code> (France), <code>registryUrl</code> and <code>lastUpdated</code>. LEI register rows add <code>lei</code>, <code>localRegistryId</code> (the company's number in its home register, e.g. an Indian CIN), <code>localRegistryAuthorityId</code>, <code>entityCategory</code>, <code>leiStatus</code>, <code>leiNextRenewal</code> and <code>bic</code>.</p>
 <p>One record as JSON:</p>
 <pre><code class="language-json">{
   &quot;country&quot;: &quot;NO&quot;,
@@ -82,8 +93,8 @@
 </code></pre>
 <h2>How to use</h2>
 <ol>
-<li>Pick the <strong>Countries</strong> to search (France, Norway, Finland, or all three).</li>
-<li>Enter a <strong>Company name</strong>, or paste <strong>Registry IDs</strong> for exact lookups (SIREN/SIRET, Norwegian organisation numbers, Finnish Y-tunnus; the country is detected from the format).</li>
+<li>Pick the <strong>Countries</strong> to search: France, Norway, Finland and/or <strong>Worldwide: GLEIF LEI register</strong>. For the LEI register you can narrow by <strong>LEI register: countries</strong> (ISO codes such as IN, BR, MX, ZA, KE).</li>
+<li>Enter a <strong>Company name</strong>, or paste <strong>Registry IDs</strong> for exact lookups (SIREN/SIRET, Norwegian organisation numbers, Finnish Y-tunnus, or any 20-character LEI; the source is detected from the format).</li>
 <li>Or build a list with <strong>Industry codes</strong>, <strong>Postcode</strong> and <strong>Registered on or after</strong>.</li>
 <li>Run, then export as CSV, Excel or JSON, or call it from your app or AI agent.</li>
 </ol>
@@ -101,10 +112,20 @@
 <p><strong>Find every company called "nordic" in all three registers</strong></p>
 <pre><code class="language-json">{&quot;query&quot;: &quot;nordic&quot;, &quot;maxResults&quot;: 100}
 </code></pre>
+<p><strong>Look up companies worldwide by LEI (KYC, trade finance, regulatory reporting)</strong></p>
+<pre><code class="language-json">{&quot;registryIds&quot;: [&quot;335800E6C75YGSGD5T66&quot;, &quot;5493000IBP32UQZ0KL24&quot;]}
+</code></pre>
+<p><strong>New legal entities in India, Brazil and Mexico since 1 November</strong></p>
+<pre><code class="language-json">{&quot;leiCountries&quot;: [&quot;IN&quot;, &quot;BR&quot;, &quot;MX&quot;], &quot;registeredAfter&quot;: &quot;2026-11-01&quot;, &quot;maxResults&quot;: 200}
+</code></pre>
+<p><strong>Search one name across emerging markets</strong></p>
+<pre><code class="language-json">{&quot;countries&quot;: [&quot;LEI&quot;], &quot;query&quot;: &quot;steel&quot;, &quot;leiCountries&quot;: [&quot;IN&quot;, &quot;BR&quot;, &quot;ZA&quot;, &quot;NG&quot;], &quot;maxResults&quot;: 100}
+</code></pre>
 <h2>Use cases</h2>
 <ul>
 <li><strong>Sales and lead lists:</strong> new companies by sector and area, the moment they register.</li>
-<li><strong>KYB and supplier checks:</strong> confirm a company exists, is active, and get its VAT number and legal form.</li>
+<li><strong>KYB and supplier checks:</strong> confirm a company exists, is active, and get its VAT number, LEI and legal form.</li>
+<li><strong>Global counterparties:</strong> resolve a supplier, customer or fund in any country to its LEI and home-register number.</li>
 <li><strong>CRM enrichment:</strong> add registry ID, industry code, size band and address to company records.</li>
 <li><strong>AI agents:</strong> give an agent a reliable tool to answer "is this French company still active?" or "list new Finnish fintechs".</li>
 </ul>
@@ -113,17 +134,18 @@
 <h2>For AI agents</h2>
 <p>Call it via the Apify API or MCP server with e.g. <code>{"registryIds": ["923609016"]}</code> or <code>{"query": "acme", "countries": ["FR"]}</code>. You get one object per company with fixed field names across all three countries; <code>status</code> is <code>active</code>, <code>closed</code>, <code>bankrupt</code>, <code>in liquidation</code> or <code>deregistered</code>. Dates are <code>YYYY-MM-DD</code>. Results are split fairly between the countries you choose.</p>
 <h2>FAQ</h2>
-<p><strong>Do I need an API key?</strong> No. All three registers have open APIs; you only need an Apify account.</p>
+<p><strong>Do I need an API key?</strong> No. All four registers have open APIs; you only need an Apify account.</p>
+<p><strong>Which companies are in the LEI register?</strong> Any legal entity that has a Legal Entity Identifier: banks, funds, listed companies, and many importers, exporters and larger private companies worldwide. Small local companies often have no LEI, so use the national registers where we have them.</p>
 <p><strong>Which industry codes do I use?</strong> Each register's own: France NAF (e.g. <code>62.01Z</code>), Norway SN2025 with a dot (e.g. <code>62.100</code>), Finland TOL 2008 (e.g. <code>62100</code>). You can mix them in one run; each code is only sent to the register whose format it matches.</p>
 <p><strong>Does the date filter work for France?</strong> The French API has no registration-date filter, so the tool checks creation dates itself on a limited number of result pages. Combine it with an industry code or postcode for complete French results.</p>
 <p><strong>Do you return directors or owners?</strong> No. This tool returns company-level data only (see below).</p>
 <p><strong>Can I use it with ChatGPT, Claude or Cursor?</strong> Yes. Add the Apify MCP server with this tool (<code>https://mcp.apify.com/?tools=datasetworks/european-company-registry</code>) and ask in plain English.</p>
-<p><strong>Which countries are next?</strong> Tell us which register you need by opening an issue.</p>
+<p><strong>Which countries are next?</strong> Tell us which national register you need by opening an issue.</p>
 <h2>Data and responsibility</h2>
-<p>Data comes from official open-data APIs: France's API Recherche d'entreprises (INSEE SIRENE and INPI RNE data, Licence Ouverte), Norway's Brønnøysund Enhetsregisteret (Norwegian Licence for Open Government Data, NLOD) and Finland's PRH open data (YTJ, CC BY 4.0; source: Finnish Patent and Registration Office). This tool is not affiliated with or endorsed by these agencies.</p>
-<p>No personal data: directors, owners, beneficial owners, email addresses and phone numbers are never returned, and sole traders (whose company name is usually a person's name) are skipped. French records whose owner has not made them public are skipped. <code>marketingOptOut: true</code> means the French company has opted out of commercial prospecting: do not use those records for direct marketing.</p>
+<p>Data comes from official open-data APIs: France's API Recherche d'entreprises (INSEE SIRENE and INPI RNE data, Licence Ouverte), Norway's Brønnøysund Enhetsregisteret (Norwegian Licence for Open Government Data, NLOD) and Finland's PRH open data (YTJ, CC BY 4.0; source: Finnish Patent and Registration Office) and the Global Legal Entity Identifier Foundation's LEI data via the GLEIF API (CC0). This tool is not affiliated with or endorsed by these agencies or by GLEIF.</p>
+<p>No personal data: directors, owners, beneficial owners, email addresses and phone numbers are never returned, and sole traders (whose company name is usually a person's name) are skipped (LEI records in the sole-proprietor category too). French records whose owner has not made them public are skipped. <code>marketingOptOut: true</code> means the French company has opted out of commercial prospecting: do not use those records for direct marketing.</p>
 <h2>Support</h2>
 <p>Need another country or field? Open an issue on this page and we'll reply within one working day.</p>
-<p>Built and maintained by <strong>Dataset Works</strong>.</p></article><p><a class="btn" href="https://apify.com/datasetworks/european-company-registry" rel="sponsored">Open Company Registry Search: France, Norway, Finland on Apify</a></p><h2>Guides</h2><ul><li><a href="/guides/find-new-companies-in-france-norway-finland/">How to find newly registered companies in France, Norway and Finland</a></li></ul></main>
+<p>Built and maintained by <strong>Dataset Works</strong>.</p></article><p><a class="btn" href="https://apify.com/datasetworks/european-company-registry" rel="sponsored">Open Company Registry Search: France, Norway, Finland + Global LEI on Apify</a></p><h2>Guides</h2><ul><li><a href="/guides/find-new-companies-in-france-norway-finland/">How to find newly registered companies in France, Norway and Finland</a></li><li><a href="/guides/look-up-any-company-worldwide-by-lei/">Look up any company worldwide by its LEI</a></li></ul></main>
 <footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
 </body></html>

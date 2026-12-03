@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track new Australian Acts and legislative instruments | Dataset Works</title><meta name="description" content="Get a daily feed of new Commonwealth Acts, regulations, rules and determinations from Australia&#x27;s Federal Register of Legislation, filtered by keyword and depar"><link rel="canonical" href="https://datasetworks.dev/guides/track-new-australian-legislation/">
+<meta property="og:title" content="Track new Australian Acts and legislative instruments | Dataset Works"><meta property="og:description" content="Get a daily feed of new Commonwealth Acts, regulations, rules and determinations from Australia&#x27;s Federal Register of Legislation, filtered by keyword and depar"><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Track new Australian Acts and legislative instruments</h1><p>Every working day dozens of new Commonwealth laws are registered on Australia's Federal Register of Legislation: Acts that have received Royal Assent, and legislative instruments such as regulations, rules, prudential standards, determinations and technical standards. Banks, insurers, health providers, telecoms and exporters all need to spot the few that affect them.</p>
+<h2>What you get</h2>
+<p><a href="/tools/regulatory-updates-monitor/">Regulatory Updates Monitor</a> now reads the register's official API alongside the US Federal Register and legislation.gov.uk. Each Australian row has:</p>
+<ul>
+<li><code>title</code>, <code>documentType</code> (Act or Legislative instrument) and <code>subtype</code> (e.g. Regulations, Rules).</li>
+<li><code>action</code>: whether it is a new principal law or an amendment.</li>
+<li><code>agencies</code> and <code>topics</code>: the administering department and its portfolio, e.g. "Department of the Treasury" and "Treasury".</li>
+<li><code>publishedDate</code> (registration date), <code>madeDate</code>, <code>status</code>, <code>legislationYear</code> and <code>legislationNumber</code> for Acts.</li>
+<li><code>url</code> straight to the as-made text on legislation.gov.au.</li>
+</ul>
+<h2>A daily Australian compliance feed</h2>
+<ol>
+<li>Set <strong>Sources</strong> to Australian legislation (add US and UK too if you work across all three).</li>
+<li>Optional: <strong>Keywords</strong> such as <code>prudential</code>, <code>privacy</code>, <code>customs tariff</code> or <code>aged care</code>. For Australia every word must appear in the title.</li>
+<li>Tick <strong>Only new documents since the last run</strong> and schedule the tool daily. You pay $0.001 per new document; ones you have seen are free.</li>
+</ol>
+<h2>For AI agents</h2>
+<p>An agent can call the tool with <code>{"sources": ["au-legislation"], "keywords": "prudential", "maxAgeDays": 30}</code> and answer "what new APRA prudential standards were made this month?" with links to the official text.</p>
+<h2>Sources</h2>
+<p>Australian data is based on content from the Federal Register of Legislation at legislation.gov.au, licensed under CC BY 4.0. Only Acts and legislative instruments are returned, not notifiable instruments or gazette notices. The tool is not legal advice; always read the official text.</p><p><a class="btn" href="https://apify.com/datasetworks/regulatory-updates-monitor" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>
