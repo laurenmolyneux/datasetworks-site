@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Regulatory Updates Monitor: US Federal Register &amp; UK Laws | Dataset Works</title><meta name="description" content="Track new US federal rules and proposed rules (Federal Register) and new UK legislation (Acts and statutory instruments) in one clean feed. Filter by keyword, a"><link rel="canonical" href="https://datasetworks.dev/tools/regulatory-updates-monitor/">
-<meta property="og:title" content="Regulatory Updates Monitor: US Federal Register &amp; UK Laws | Dataset Works"><meta property="og:description" content="Track new US federal rules and proposed rules (Federal Register) and new UK legislation (Acts and statutory instruments) in one clean feed. Filter by keyword, a"><meta property="og:site_name" content="Dataset Works">
+<title>Regulatory Updates Monitor: US, UK &amp; Australia Laws | Dataset Works</title><meta name="description" content="Track new US federal rules and proposed rules, new UK legislation and new Australian Acts and legislative instruments in one clean feed. Filter by keyword, agen"><link rel="canonical" href="https://datasetworks.dev/tools/regulatory-updates-monitor/">
+<meta property="og:title" content="Regulatory Updates Monitor: US, UK &amp; Australia Laws | Dataset Works"><meta property="og:description" content="Track new US federal rules and proposed rules, new UK legislation and new Australian Acts and legislative instruments in one clean feed. Filter by keyword, agen"><meta property="og:site_name" content="Dataset Works">
 <meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
 <header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
-<main><section class="hero"><h1>Regulatory Updates Monitor: US Federal Register &amp; UK Laws</h1><p>Track new US federal rules and proposed rules (Federal Register) and new UK legislation (Acts and statutory instruments) in one clean feed. Filter by keyword, agency and type, get comment deadlines and effective dates, and return only new items. For compliance teams and AI agents.</p>
+<main><section class="hero"><h1>Regulatory Updates Monitor: US, UK &amp; Australia Laws</h1><p>Track new US federal rules and proposed rules, new UK legislation and new Australian Acts and legislative instruments in one clean feed. Filter by keyword, agency and type, get comment deadlines and effective dates, and return only new items. For compliance teams and AI agents.</p>
 <p><a class="btn" href="https://apify.com/datasetworks/regulatory-updates-monitor" rel="sponsored">Try it on Apify</a> <span class="price">$1.00 per 1,000 regulatory documents</span></p></section>
-<article><p><strong>Track new US federal rules and proposed rules, and new UK legislation, in one clean feed with the same fields every time.</strong></p>
-<p>Every working day US agencies publish new rules and proposed rules in the Federal Register, and new Acts and statutory instruments appear on legislation.gov.uk. This tool reads both official sources and returns one row per document: title, type, summary, agencies, topics, publication date, comment deadline, effective date and links. Filter by keyword, agency and document type, and switch on <strong>Only new documents</strong> to get just what appeared since your last run. Ideal for compliance teams, regulatory affairs, policy research, legal tech and AI agents that need to know what changed.</p>
+<article><p><strong>Track new US federal rules and proposed rules, new UK legislation and new Australian Commonwealth laws in one clean feed with the same fields every time.</strong></p>
+<p>Every working day US agencies publish new rules and proposed rules in the Federal Register, new Acts and statutory instruments appear on legislation.gov.uk, and new Commonwealth Acts and legislative instruments are registered on Australia's Federal Register of Legislation. This tool reads all three official sources and returns one row per document: title, type, summary, agencies, topics, publication date, comment deadline, effective date and links. Filter by keyword, agency and document type, and switch on <strong>Only new documents</strong> to get just what appeared since your last run. Ideal for compliance teams, regulatory affairs, policy research, legal tech and AI agents that need to know what changed.</p>
 <h2>Sample output</h2>
 <table>
 <thead>
@@ -44,26 +44,34 @@
 <td></td>
 <td></td>
 </tr>
+<tr>
+<td>AU</td>
+<td>2026-12-03</td>
+<td>Legislative instrument</td>
+<td>Taxation Administration Amendment (Protected Information) Regulations 2026</td>
+<td>Department of the Treasury</td>
+<td></td>
+</tr>
 </tbody>
 </table>
-<p>Each row also has <code>summary</code> (the official abstract or explanatory summary, up to 2,000 characters), <code>topics</code>, <code>action</code>, <code>effectiveDate</code>, <code>datesText</code>, <code>significant</code> (US rules marked significant under EO 12866), <code>docketIds</code>, <code>regulationIdNumbers</code> (RIN), <code>cfrReferences</code> (e.g. "12 CFR 1026"), <code>executiveOrderNumber</code>, <code>url</code>, <code>pdfUrl</code>, <code>commentUrl</code> (Regulations.gov), and for UK documents <code>madeDate</code>, <code>legislationYear</code>, <code>legislationNumber</code> and <code>isbn</code>. Dates are ISO 8601.</p>
+<p>Each row also has <code>summary</code> (the official abstract or explanatory summary, up to 2,000 characters), <code>topics</code>, <code>action</code>, <code>effectiveDate</code>, <code>datesText</code>, <code>significant</code> (US rules marked significant under EO 12866), <code>docketIds</code>, <code>regulationIdNumbers</code> (RIN), <code>cfrReferences</code> (e.g. "12 CFR 1026"), <code>executiveOrderNumber</code>, <code>url</code>, <code>pdfUrl</code>, <code>commentUrl</code> (Regulations.gov), and for UK documents <code>madeDate</code>, <code>legislationYear</code>, <code>legislationNumber</code> and <code>isbn</code>, and for Australian documents <code>madeDate</code>, <code>status</code>, <code>subtype</code> (e.g. Regulations, Rules), <code>action</code> (principal or amending), the administering department in <code>agencies</code> and the portfolio in <code>topics</code>. Dates are ISO 8601.</p>
 <h2>How to use</h2>
 <ol>
-<li>Pick <strong>Sources</strong>: US Federal Register, UK legislation, or both.</li>
+<li>Pick <strong>Sources</strong>: US Federal Register, UK legislation, Australian legislation, or any mix (US and UK are on by default).</li>
 <li>Optional: <strong>Keywords</strong> (e.g. <code>artificial intelligence</code>, <code>emissions</code>, <code>data protection</code>), <strong>Published in the last N days</strong> (default 7) and <strong>Max results per source</strong>.</li>
 <li>US filters: <strong>document types</strong> (final rules, proposed rules, presidential documents), <strong>agencies</strong> (Federal Register slugs such as <code>environmental-protection-agency</code> or <code>securities-and-exchange-commission</code>) and <strong>significant rules only</strong>.</li>
-<li>UK filter: <strong>legislation types</strong> (UK Acts, UK, Scottish, Welsh and Northern Ireland statutory instruments, and more).</li>
+<li>UK filter: <strong>legislation types</strong> (UK Acts, UK, Scottish, Welsh and Northern Ireland statutory instruments, and more). Australian keywords match the title.</li>
 <li>For monitoring, tick <strong>Only new documents since the last run</strong> and schedule the tool daily. Give each schedule its own <strong>State key</strong>.</li>
 </ol>
 <p>A <code>SUMMARY</code> record lists each source with how many documents matched and how many were skipped as already seen.</p>
 <h2>Pricing</h2>
 <p><strong>$1 per 1,000 documents</strong> ($0.001 per document), no start fee. Documents skipped by "only new" are free. Platform usage is included.</p>
 <h2>For AI agents</h2>
-<p>Call it via the Apify API or MCP server with <code>{"keywords": "artificial intelligence", "maxAgeDays": 30, "maxItems": 20}</code>. Both countries come back with the same fields, so an agent can answer "what new rules affect us this week?" without learning two different APIs.</p>
+<p>Call it via the Apify API or MCP server with <code>{"keywords": "artificial intelligence", "maxAgeDays": 30, "maxItems": 20}</code>. All three countries come back with the same fields, so an agent can answer "what new rules affect us this week?" without learning two different APIs.</p>
 <h2>Data and responsibility</h2>
-<p>US data comes from the official Federal Register API (public domain US government works). UK data comes from legislation.gov.uk under the Open Government Licence v3.0 (contains public sector information licensed under the Open Government Licence v3.0). The tool uses the official API and feeds, follows robots.txt and the sites' crawl delay, and never gets around access limits. Only rules, proposed rules, presidential documents and legislation are returned, not notices about individuals, and no contact names are collected. This tool is not legal advice: always read the official text.</p>
+<p>US data comes from the official Federal Register API (public domain US government works). UK data comes from legislation.gov.uk under the Open Government Licence v3.0 (contains public sector information licensed under the Open Government Licence v3.0). Australian data is based on content from the Federal Register of Legislation at legislation.gov.au, licensed under CC BY 4.0 (each row carries an <code>attribution</code> field; titles and metadata are unchanged). Only Acts and legislative instruments are returned from Australia, not notifiable instruments or gazette notices. The tool uses the official API and feeds, follows robots.txt and the sites' crawl delay, and never gets around access limits. Only rules, proposed rules, presidential documents and legislation are returned, not notices about individuals, and no contact names are collected. This tool is not legal advice: always read the official text.</p>
 <h2>Support</h2>
 <p>Found a bug or need a source or field? Open an issue on this page and we'll reply within one working day.</p>
-<p>Built and maintained by <strong>Dataset Works</strong>.</p></article><p><a class="btn" href="https://apify.com/datasetworks/regulatory-updates-monitor" rel="sponsored">Open Regulatory Updates Monitor: US Federal Register &amp; UK Laws on Apify</a></p><h2>Guides</h2><ul><li><a href="/guides/track-new-us-and-uk-regulations/">Track new US and UK regulations every day</a></li></ul></main>
+<p>Built and maintained by <strong>Dataset Works</strong>.</p></article><p><a class="btn" href="https://apify.com/datasetworks/regulatory-updates-monitor" rel="sponsored">Open Regulatory Updates Monitor: US, UK &amp; Australia Laws on Apify</a></p><h2>Guides</h2><ul><li><a href="/guides/track-new-australian-legislation/">Track new Australian Acts and legislative instruments</a></li><li><a href="/guides/track-new-us-and-uk-regulations/">Track new US and UK regulations every day</a></li></ul></main>
 <footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
 </body></html>
