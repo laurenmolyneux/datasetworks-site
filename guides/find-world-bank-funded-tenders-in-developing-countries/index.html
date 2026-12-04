@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find World Bank funded tenders in developing countries | Dataset Works</title><meta name="description" content="Get a daily list of new World Bank financed bids, consulting calls and contract awards in Africa, Asia, Latin America and beyond, filtered by country and keywor"><link rel="canonical" href="https://datasetworks.dev/guides/find-world-bank-funded-tenders-in-developing-countries/">
+<meta property="og:title" content="Find World Bank funded tenders in developing countries | Dataset Works"><meta property="og:description" content="Get a daily list of new World Bank financed bids, consulting calls and contract awards in Africa, Asia, Latin America and beyond, filtered by country and keywor"><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Find World Bank funded tenders in developing countries</h1><p>The World Bank funds thousands of projects in more than 140 countries, and almost every one buys works, goods and services through public procurement. Each invitation for bids, request for expressions of interest and contract award is published as a notice, and most are open to international bidders. For contractors, suppliers and consultancies looking at emerging markets, it is one of the largest sources of funded, low-risk public work.</p>
+<h2>What you get</h2>
+<p><a href="/tools/public-tenders/">Public Tenders &amp; Contract Awards</a> now includes World Bank procurement notices next to EU TED, UK and US federal data. Each World Bank notice comes back with:</p>
+<ul>
+<li><code>title</code> and <code>description</code>: what is being bought, in the notice's own words (many notices are in French, Spanish or Portuguese).</li>
+<li><code>noticeType</code> (<code>tender</code>, <code>planning</code> or <code>award</code>) and <code>noticeTypeDetail</code> (Invitation for Bids, Request for Expression of Interest, Invitation for Prequalification, Contract Award).</li>
+<li><code>buyerName</code>: the ministry or agency running the purchase, and <code>buyerCountry</code> as an ISO code.</li>
+<li><code>projectName</code>, <code>projectId</code> and <code>projectCountryOrRegion</code>: the World Bank project paying for it.</li>
+<li><code>contractType</code> (Works, Goods, Consulting services, Non-consulting services) and <code>procedure</code> (for example Request for Bids or Quality and Cost-Based Selection).</li>
+<li><code>publishedDate</code>, <code>deadline</code>, <code>bidReference</code> and <code>url</code>, a link to the notice on the World Bank's projects site.</li>
+</ul>
+<p>Contact names, email addresses and phone numbers in the notices are left out.</p>
+<h2>Steps</h2>
+<ol>
+<li>Open the tool on Apify and pick <strong>World Bank</strong> under <strong>Sources</strong>, or keep every source to cover the EU, UK, US and World Bank at once.</li>
+<li>Set <strong>Notice kind</strong> to <strong>Open opportunities</strong> for bids you can still answer, or <strong>Contract awards</strong> to see what was recently awarded.</li>
+<li>Add <strong>Buyer countries</strong> as ISO codes, such as <code>KE</code> (Kenya), <code>NG</code> (Nigeria), <code>IN</code> (India), <code>BD</code> (Bangladesh) or <code>ID</code> (Indonesia). The results are shared fairly between the countries you list.</li>
+<li>Add <strong>Keywords</strong> if you only want one sector. They are matched against the full notice text.</li>
+<li>Run it, then export to CSV or Excel, or schedule it daily with <strong>Published in the last N days</strong> = 1.</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;sources&quot;: [&quot;worldbank&quot;],
+  &quot;noticeKind&quot;: &quot;open&quot;,
+  &quot;countries&quot;: [&quot;KE&quot;, &quot;NG&quot;, &quot;IN&quot;],
+  &quot;publishedWithinDays&quot;: 7
+}
+</code></pre>
+<h2>Ideas</h2>
+<ul>
+<li><strong>Bid alerts for emerging markets:</strong> a daily feed of new World Bank funded tenders in the countries you serve, sent to email or Slack with an Apify integration.</li>
+<li><strong>Consultancy business development:</strong> requests for expressions of interest are the first step for consulting contracts, often weeks before a shortlist is drawn up.</li>
+<li><strong>Market mapping:</strong> see which ministries and projects are buying solar equipment, ICT, roads or health supplies, and where.</li>
+<li><strong>AI agents:</strong> ask "which World Bank projects in East Africa opened bids for solar equipment this week?" through the Apify MCP server.</li>
+</ul>
+<p>World Bank notices have no CPV codes or contract values, so they are dropped when you set CPV codes or a minimum value. The data comes from the World Bank's procurement notices API under the Creative Commons Attribution 4.0 licence, and every row carries an attribution field. Dataset Works is not affiliated with the World Bank.</p><p><a class="btn" href="https://apify.com/datasetworks/public-tenders" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>
