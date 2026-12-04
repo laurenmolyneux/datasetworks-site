@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track new US federal contract awards | Dataset Works</title><meta name="description" content="Get a daily list of new US federal contracts, who won them, which agency bought what and for how much, from USAspending.gov."><link rel="canonical" href="https://datasetworks.dev/guides/track-new-us-federal-contract-awards/">
+<meta property="og:title" content="Track new US federal contract awards | Dataset Works"><meta property="og:description" content="Get a daily list of new US federal contracts, who won them, which agency bought what and for how much, from USAspending.gov."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Track new US federal contract awards</h1><p>Every US federal contract is published on USAspending.gov, the government's official spending site. That makes it one of the best free signals in B2B sales: when an agency signs a new contract, you learn who is buying, what they need, how much they paid and which company won.</p>
+<h2>What you get</h2>
+<p><a href="/tools/public-tenders/">Public Tenders &amp; Contract Awards</a> now includes US federal contract awards next to EU TED and UK notices. Each US award comes back with:</p>
+<ul>
+<li><code>title</code> and <code>description</code>: what was bought, in the agency's own words.</li>
+<li><code>buyerAgency</code> and <code>buyerName</code>: the department (e.g. Department of Health and Human Services) and the office inside it.</li>
+<li><code>awardedSuppliers</code> and <code>supplierUei</code>: the winning company and its SAM.gov Unique Entity ID.</li>
+<li><code>valueAmount</code> in USD, <code>publishedDate</code> (the date the award was signed), <code>startDate</code> and <code>endDate</code>.</li>
+<li><code>naicsCode</code>, <code>naicsDescription</code> and <code>pscCode</code>: what kind of work it is, so you can filter by industry.</li>
+<li><code>placeOfPerformanceState</code> and <code>url</code>, a link to the award page on USAspending.gov.</li>
+</ul>
+<p>Only new awards are returned (contracts first signed in your date window), not every change to an old contract.</p>
+<h2>Steps</h2>
+<ol>
+<li>Open the tool on Apify and set <strong>Notice kind</strong> to <strong>Contract awards</strong>. USAspending has awards only, not open bids.</li>
+<li>Pick <strong>USAspending</strong> under <strong>Sources</strong>, or keep all four sources to cover the EU, UK and US at once.</li>
+<li>Add <strong>Keywords</strong> (three letters or more, matched against the full award record) and a <strong>Minimum value</strong> if you only want large contracts.</li>
+<li>Run it, then export to CSV or Excel, or schedule it daily with <strong>Published in the last N days</strong> = 1.</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;sources&quot;: [&quot;us-usaspending&quot;],
+  &quot;noticeKind&quot;: &quot;awards&quot;,
+  &quot;keywords&quot;: [&quot;software&quot;, &quot;cloud&quot;],
+  &quot;minValue&quot;: 250000,
+  &quot;publishedWithinDays&quot;: 7
+}
+</code></pre>
+<h2>Ideas</h2>
+<ul>
+<li><strong>Sales prospecting:</strong> a company that just won a large federal contract often needs subcontractors, staff, software and services.</li>
+<li><strong>Competitor tracking:</strong> follow which firms keep winning work in your NAICS code.</li>
+<li><strong>Market sizing:</strong> add up award values by agency or category for a quick view of federal demand.</li>
+<li><strong>AI agents:</strong> ask "which agencies bought cybersecurity services this week, and from whom?" through the Apify MCP server.</li>
+</ul>
+<p>The data is US federal government information and is in the public domain. Awards to individuals are not listed by name: a winner is only shown when it is clearly an organisation.</p><p><a class="btn" href="https://apify.com/datasetworks/public-tenders" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>
