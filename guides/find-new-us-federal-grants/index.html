@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find new US federal grants with eligibility, award size and deadline | Dataset Works</title><meta name="description" content="Get a daily list of new Grants.gov funding opportunities from every US federal agency, filtered by keyword and award size, ready for a spreadsheet, CRM or AI ag"><link rel="canonical" href="https://datasetworks.dev/guides/find-new-us-federal-grants/">
+<meta property="og:title" content="Find new US federal grants with eligibility, award size and deadline | Dataset Works"><meta property="og:description" content="Get a daily list of new Grants.gov funding opportunities from every US federal agency, filtered by keyword and award size, ready for a spreadsheet, CRM or AI ag"><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Find new US federal grants with eligibility, award size and deadline</h1><p>Every US federal agency, from the National Institutes of Health and the National Science Foundation to the Department of Energy and the State Department, posts its grant and cooperative agreement opportunities on Grants.gov. Hundreds of new opportunities appear every month. For grant writers, nonprofits, universities, startups and consultancies, catching the right one early is the difference between a strong application and a rushed one.</p>
+<h2>What you get</h2>
+<p><a href="/tools/public-tenders/">Public Tenders &amp; Contract Awards</a> now has a Grants.gov source next to EU, UK, US contract and World Bank data. Each grant comes back with:</p>
+<ul>
+<li><code>title</code>, <code>description</code> (the synopsis as plain text) and <code>buyerName</code> / <code>buyerAgency</code>: the office and the department offering the money.</li>
+<li><code>noticeId</code>: the funding opportunity number, such as <code>PAR-28-087</code>, and <code>noticeTypeDetail</code> (Discretionary, Mandatory, Continuation...).</li>
+<li><code>awardCeiling</code>, <code>awardFloor</code>, <code>estimatedTotalFunding</code> and <code>expectedNumberOfAwards</code>, in US dollars where the agency gives them.</li>
+<li><code>eligibleApplicants</code>: who can apply (nonprofits, universities, small businesses, state and local governments, tribes...).</li>
+<li><code>fundingInstruments</code> (grant, cooperative agreement), <code>fundingCategories</code> (Health, Energy, Education...) and <code>assistanceListings</code> (the Assistance Listing / CFDA numbers).</li>
+<li><code>publishedDate</code>, <code>deadline</code> (the application close date), <code>costSharingRequired</code>, <code>url</code> (the Grants.gov page) and <code>moreInfoUrl</code> (the agency's own page, when there is one).</li>
+</ul>
+<p>Programme officer names, email addresses and phone numbers are left out.</p>
+<h2>Steps</h2>
+<ol>
+<li>Open the tool on Apify and add <strong>Grants.gov</strong> under <strong>Sources</strong>. It is not selected by default, so you can pick it alone or next to the tender sources.</li>
+<li>Keep <strong>Notice kind</strong> on <strong>Open opportunities</strong> for grants you can apply for now, or choose <strong>Everything</strong> to add forecast grants that agencies plan to post.</li>
+<li>Add <strong>Keywords</strong>, such as <code>climate</code>, <code>broadband</code> or <code>mental health</code>. Each one is searched on Grants.gov.</li>
+<li>Set <strong>Minimum value</strong> to skip small grants. For grants it is compared with the award ceiling.</li>
+<li>Run it, then export to CSV or Excel, or schedule it daily with <strong>Published in the last N days</strong> = 1.</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;sources&quot;: [&quot;us-grants&quot;],
+  &quot;keywords&quot;: [&quot;energy&quot;, &quot;climate&quot;],
+  &quot;noticeKind&quot;: &quot;open&quot;,
+  &quot;publishedWithinDays&quot;: 30,
+  &quot;minValue&quot;: 500000
+}
+</code></pre>
+<h2>Ideas</h2>
+<ul>
+<li><strong>Grant alerts:</strong> a daily feed of new federal grants in your field, sent to email, Slack or Google Sheets with an Apify integration.</li>
+<li><strong>Grant pipeline in your CRM:</strong> push each new opportunity with its deadline and award ceiling, so the team can decide early whether to apply.</li>
+<li><strong>Market research:</strong> see which agencies are funding work in your sector, and how much.</li>
+<li><strong>AI agents:</strong> ask "which new federal grants for rural broadband close in the next two months?" through the Apify MCP server.</li>
+</ul>
+<p>The data comes from the official Grants.gov API (US federal government data, public domain). Dataset Works is not affiliated with Grants.gov or any US government agency.</p><p><a class="btn" href="https://apify.com/datasetworks/public-tenders" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>
