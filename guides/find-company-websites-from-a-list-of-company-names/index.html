@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find company websites and domains from a list of company names | Dataset Works</title><meta name="description" content="Turn a spreadsheet of company names into verified website domains, with a confidence score and the evidence for each match, without scraping a search engine."><link rel="canonical" href="https://datasetworks.dev/guides/find-company-websites-from-a-list-of-company-names/">
+<meta property="og:title" content="Find company websites and domains from a list of company names | Dataset Works"><meta property="og:description" content="Turn a spreadsheet of company names into verified website domains, with a confidence score and the evidence for each match, without scraping a search engine."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Find company websites and domains from a list of company names</h1><p>Lists of companies rarely come with websites. A trade show export, a tender award list or a company register download gives you names like "Ocado Group plc" or "Banco Santander", and every enrichment step after that (tech stack, DNS, logos) needs a domain first. Looking each one up by hand takes a minute per company.</p>
+<h2>What you get</h2>
+<p><a href="/tools/company-website-finder/">Company Name to Website &amp; Domain Finder</a> returns one row per company:</p>
+<ul>
+<li><code>domain</code> and <code>website</code>: the registrable domain (e.g. <code>ocadogroup.com</code>) and the home page URL after redirects.</li>
+<li><code>confidence</code>: 0 to 1. Rows at or above your minimum (0.6 by default) are <code>found</code>.</li>
+<li><code>evidence</code>: why it matched, e.g. "site name matches", "schema.org name matches", ".es matches country".</li>
+<li><code>siteName</code>, <code>siteTitle</code> and <code>description</code> from the home page, so you can eyeball the match.</li>
+<li><code>candidates</code>: up to 3 other domains it checked, with their scores.</li>
+</ul>
+<h2>How it finds the website</h2>
+<ol>
+<li>It cleans the name (drops "plc", "GmbH", "Oyj" and other legal suffixes) and builds the domains the name spells: <code>marksandspencer.com</code>, <code>hellofresh.com</code>, plus the country's own endings such as <code>.co.uk</code> or <code>.de</code> when you add a country code.</li>
+<li>It keeps only domains that exist, opens each home page (respecting robots.txt) and compares the site name, schema.org organisation name, title and copyright line with the company name.</li>
+<li>Parked domains and domains that redirect to a domain marketplace are dropped.</li>
+<li>For Norwegian and Finnish companies (<code>, NO</code> or <code>, FI</code>) it first reads the website listed in the official company register.</li>
+</ol>
+<h2>Step by step</h2>
+<ol>
+<li>Paste names into <strong>Company names</strong>, one per line. Add a country code after a comma where you know it: <code>Zalando SE, DE</code>.</li>
+<li>Leave <strong>Minimum confidence</strong> at 0.6, or raise it to 0.8 if you only want near-certain matches.</li>
+<li>Run it and export the table as CSV or Excel, or filter on <code>status</code>.</li>
+<li>Review <code>low-confidence</code> rows by hand: these are usually big sites that block automated visitors, so the tool could not confirm the match.</li>
+</ol>
+<h2>What it costs</h2>
+<p>$0.80 per 1,000 websites found ($0.0008 each), with no start fee. Low-confidence and not-found companies are free, so you only pay for matches.</p>
+<h2>Use it from an AI agent</h2>
+<p>Through the Apify MCP server or API, send <code>{"companies": ["Stripe", "Zalando SE, DE"]}</code>. Branch on <code>status</code>, use <code>domain</code>, and show <code>evidence</code> when the agent explains its answer.</p>
+<h2>Fair use</h2>
+<p>Only company names go in and only company websites come out: no people, emails or phone numbers. The tool identifies itself as DatasetWorksBot, follows robots.txt and crawl delays, sends one request at a time to each site and never works around logins, captchas or blocks.</p><p><a class="btn" href="https://apify.com/datasetworks/company-website-finder" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

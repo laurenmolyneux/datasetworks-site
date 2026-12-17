@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Take bulk website screenshots and get told when a page changes | Dataset Works</title><meta name="description" content="Screenshot hundreds of pages on desktop and mobile in one run, then schedule it to flag competitor, pricing or client pages that changed since yesterday."><link rel="canonical" href="https://datasetworks.dev/guides/take-bulk-website-screenshots-and-monitor-visual-changes/">
+<meta property="og:title" content="Take bulk website screenshots and get told when a page changes | Dataset Works"><meta property="og:description" content="Screenshot hundreds of pages on desktop and mobile in one run, then schedule it to flag competitor, pricing or client pages that changed since yesterday."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Take bulk website screenshots and get told when a page changes</h1><p>Screenshots answer questions that HTML can't: does the pricing page still look right on a phone, did a competitor redesign their homepage, did last night's deploy break the footer? Taking them one by one in a browser is slow, and remembering to check again next week is worse.</p>
+<h2>What you get</h2>
+<p><a href="/tools/website-screenshot/">Website Screenshot &amp; Visual Change Monitor</a> opens each URL in a real Chrome browser and saves an image, one row per page and device:</p>
+<ul>
+<li><code>screenshotUrl</code>: a link to the PNG or JPEG in your run's storage.</li>
+<li><code>device</code>: desktop (1366 px wide), mobile (390 px) or tablet (820 px).</li>
+<li><code>title</code>, <code>statusCode</code> and <code>finalUrl</code>, so you can spot redirects and error pages at a glance.</li>
+<li><code>pageHeight</code> and <code>truncated</code>, for very long pages (full-page captures stop at 8,000 px by default).</li>
+<li>With change detection on: <code>changed</code>, <code>changePercent</code> and <code>previousCapturedAt</code>.</li>
+</ul>
+<p>Cookie banners and chat bubbles are hidden with CSS before the capture, so they don't cover the page. Nothing is clicked or accepted.</p>
+<h2>Step by step</h2>
+<ol>
+<li>Open the tool and paste your URLs, one per line. Bare domains like <code>example.com</code> work.</li>
+<li>Pick the devices you need. Each device is a separate screenshot.</li>
+<li>Keep <strong>Full page</strong> on for the whole page, or turn it off for just the first screen (faster and smaller).</li>
+<li>Run it. The table shows a thumbnail per row; download the images from the run's storage or export the table as CSV or JSON.</li>
+</ol>
+<h2>Monitor pages for visual changes</h2>
+<ol>
+<li>Turn on <strong>Detect visual changes</strong> and give the list a <strong>Monitor key</strong>, such as <code>competitor-pricing</code>.</li>
+<li>Run it once to save a baseline.</li>
+<li>Add a schedule (daily is typical) in Apify. Every later run compares each page with the previous screenshot, pixel by pixel, and reports <code>changePercent</code>.</li>
+<li>Pages above the <strong>Change threshold</strong> (0.5% by default) get <code>changed: true</code>. Filter on that column, or connect a webhook to Slack or email.</li>
+</ol>
+<p>Tip: for monitoring, turn <strong>Full page</strong> off or capture just the section you care about by hiding noisy elements (rotating banners, live tickers) with <strong>Extra CSS selectors to hide</strong>. That keeps false alarms down.</p>
+<h2>What it costs</h2>
+<p>$0.004 per screenshot, with no start fee. Pages that fail to load, return an HTTP error or are blocked by robots.txt are free. 1,000 pages on desktop and mobile is 2,000 screenshots, so $8.</p>
+<h2>Use it from an AI agent</h2>
+<p>Through the Apify MCP server or API, send <code>{"urls": ["https://example.com"], "fullPage": false}</code> and pass <code>screenshotUrl</code> to a vision model. Add <code>"detectChanges": true</code> to let an agent watch pages on a schedule and only act when something changed.</p>
+<h2>Fair use</h2>
+<p>The browser identifies itself as DatasetWorksBot and follows each site's robots.txt, including crawl-delay. Pages behind a login, a captcha or a bot block are reported and skipped, never worked around.</p><p><a class="btn" href="https://apify.com/datasetworks/website-screenshot" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

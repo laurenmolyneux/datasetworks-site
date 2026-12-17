@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track new US and UK regulations every day | Dataset Works</title><meta name="description" content="Get a daily feed of new US federal rules, proposed rules with comment deadlines, and new UK legislation, filtered to the topics and agencies you care about."><link rel="canonical" href="https://datasetworks.dev/guides/track-new-us-and-uk-regulations/">
+<meta property="og:title" content="Track new US and UK regulations every day | Dataset Works"><meta property="og:description" content="Get a daily feed of new US federal rules, proposed rules with comment deadlines, and new UK legislation, filtered to the topics and agencies you care about."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Track new US and UK regulations every day</h1><p>New rules rarely arrive as a surprise: US agencies publish proposed rules in the Federal Register months before they take effect, and every UK statutory instrument appears on legislation.gov.uk the day it is made. The hard part is noticing the few that matter to you among the hundreds published each week.</p>
+<h2>What you get</h2>
+<p><a href="/tools/regulatory-updates-monitor/">Regulatory Updates Monitor</a> reads both official sources and returns one row per document with the same fields for both countries:</p>
+<ul>
+<li><code>title</code>, <code>documentType</code> and <code>action</code>: what was published, e.g. "Proposed Rule" or "UK Statutory Instrument".</li>
+<li><code>summary</code>: the official abstract (US) or explanatory summary (UK).</li>
+<li><code>agencies</code> and <code>topics</code>: who published it and the official subject terms.</li>
+<li><code>commentsCloseOn</code> and <code>effectiveDate</code>: the dates you plan around, plus <code>commentUrl</code> to comment on Regulations.gov.</li>
+<li><code>docketIds</code>, <code>regulationIdNumbers</code> and <code>cfrReferences</code> for US rules; <code>legislationYear</code>, <code>legislationNumber</code> and <code>madeDate</code> for UK legislation.</li>
+</ul>
+<h2>A daily compliance feed in three steps</h2>
+<ol>
+<li>Set <strong>Keywords</strong> to your topic, e.g. <code>data protection</code>, <code>emissions</code> or <code>artificial intelligence</code>.</li>
+<li>Narrow the US side with <strong>US agencies</strong> (for example <code>securities-and-exchange-commission</code> or <code>food-and-drug-administration</code>) and pick final rules, proposed rules or both.</li>
+<li>Tick <strong>Only new documents since the last run</strong> and schedule the tool daily. Each morning you get only what appeared since yesterday, at $0.001 per document; documents you have already seen are free.</li>
+</ol>
+<h2>For AI agents</h2>
+<p>Through the Apify MCP server an agent can call the tool with <code>{"keywords": "artificial intelligence", "maxAgeDays": 30}</code> and answer questions like "which proposed US rules on AI are still open for comment?" from the <code>commentsCloseOn</code> field, without learning two different government APIs.</p>
+<h2>Sources</h2>
+<p>US data comes from the official Federal Register API (public domain). UK data comes from legislation.gov.uk and contains public sector information licensed under the Open Government Licence v3.0. The tool is not legal advice; always read the official text.</p><p><a class="btn" href="https://apify.com/datasetworks/regulatory-updates-monitor" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

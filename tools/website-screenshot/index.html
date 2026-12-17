@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Screenshot &amp; Visual Change Monitor: Bulk URLs | Dataset Works</title><meta name="description" content="Full-page or viewport screenshots of many URLs at once on desktop, mobile and tablet, PNG or JPEG, cookie banners hidden. Optional visual change detection flags"><link rel="canonical" href="https://datasetworks.dev/tools/website-screenshot/">
+<meta property="og:title" content="Website Screenshot &amp; Visual Change Monitor: Bulk URLs | Dataset Works"><meta property="og:description" content="Full-page or viewport screenshots of many URLs at once on desktop, mobile and tablet, PNG or JPEG, cookie banners hidden. Optional visual change detection flags"><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><section class="hero"><h1>Website Screenshot &amp; Visual Change Monitor: Bulk URLs</h1><p>Full-page or viewport screenshots of many URLs at once on desktop, mobile and tablet, PNG or JPEG, cookie banners hidden. Optional visual change detection flags pages that changed since your last run. Respects robots.txt. For monitoring, QA and AI agents.</p>
+<p><a class="btn" href="https://apify.com/datasetworks/website-screenshot" rel="sponsored">Try it on Apify</a> <span class="price">$4.00 per 1,000 screenshot takens</span></p></section>
+<article><p><strong>Take full-page or first-screen screenshots of hundreds of web pages in one run, on desktop, mobile and tablet, and optionally get told which pages changed since your last run.</strong></p>
+<p>Paste a list of URLs (or bare domains). For each one the tool opens the page in a real Chrome browser, waits for it to settle, scrolls to load lazy images, hides cookie banners and chat bubbles, and saves a PNG or JPEG. You get one clean row per screenshot with a link to the image, the page title, HTTP status and size. Turn on change detection and each row also tells you what share of the page changed since the previous run.</p>
+<h2>Sample output</h2>
+<table>
+<thead>
+<tr>
+<th>url</th>
+<th>device</th>
+<th>status</th>
+<th>statusCode</th>
+<th>width</th>
+<th>height</th>
+<th>changed</th>
+<th>changePercent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://www.wikipedia.org/</td>
+<td>desktop</td>
+<td>ok</td>
+<td>200</td>
+<td>1366</td>
+<td>1103</td>
+<td>false</td>
+<td>0</td>
+</tr>
+<tr>
+<td>https://www.bbc.co.uk/news</td>
+<td>mobile</td>
+<td>ok</td>
+<td>200</td>
+<td>390</td>
+<td>844</td>
+<td>false</td>
+<td>0</td>
+</tr>
+<tr>
+<td>https://www.gov.uk/</td>
+<td>desktop</td>
+<td>ok</td>
+<td>200</td>
+<td>1366</td>
+<td>4923</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>https://www.linkedin.com/in/...</td>
+<td>desktop</td>
+<td>skipped</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Each row also has <code>screenshotUrl</code> (direct link to the image in the run's key-value store), <code>screenshotKey</code>, <code>title</code>, <code>finalUrl</code> (after redirects), <code>format</code>, <code>fullPage</code>, <code>pageHeight</code> (real height of the page), <code>truncated</code> (page was taller than Max page height), <code>bytes</code>, <code>loadTimeMs</code>, <code>previousCapturedAt</code>, <code>error</code> and <code>capturedAt</code>.</p>
+<p><code>status</code> is one of <code>ok</code>, <code>http-error</code> (the page returned 4xx/5xx: screenshot saved, not charged), <code>failed</code> (the page did not load in time), <code>skipped</code> (blocked by robots.txt) or <code>invalid</code>.</p>
+<h2>How to use</h2>
+<ol>
+<li>Paste URLs into <strong>URLs</strong>, one per line.</li>
+<li>Pick <strong>Devices</strong> (desktop, mobile, tablet), <strong>Full page</strong> or first screen only, and PNG or JPEG.</li>
+<li>Optional: add CSS selectors to hide (promo bars, popups), change the wait time, or set a custom desktop size.</li>
+<li>For monitoring, turn on <strong>Detect visual changes</strong>, give the set a <strong>Monitor key</strong>, and schedule the run daily or hourly. The first run saves a baseline; later runs report <code>changed</code> and <code>changePercent</code>.</li>
+<li>Download the images from the run's storage or the <code>screenshotUrl</code> links (open them while signed in to Apify, or with your API token), or export the table as CSV, Excel or JSON.</li>
+</ol>
+<h2>Use cases</h2>
+<ul>
+<li><strong>Competitor and pricing page monitoring:</strong> get flagged when a rival's homepage or pricing page changes visually.</li>
+<li><strong>Website QA after deploys:</strong> screenshot every key page on desktop and mobile and compare with yesterday.</li>
+<li><strong>SEO and agency reports:</strong> capture client and competitor pages for audits and archives.</li>
+<li><strong>Link previews and directories:</strong> build thumbnails for a list of company websites.</li>
+<li><strong>AI agents:</strong> let a vision model see a page as a person would, not just its HTML.</li>
+</ul>
+<h2>Pricing</h2>
+<p><strong>$4 per 1,000 screenshots</strong> ($0.004 per screenshot), with no start fee. Each device counts as one screenshot. Invalid URLs, pages skipped because of robots.txt, pages that fail to load and pages that return an HTTP error are free. Platform usage is included.</p>
+<h2>For AI agents</h2>
+<p>Call it via the Apify API or MCP server with <code>{"urls": ["https://example.com"], "fullPage": false}</code>. You get one object per URL and device with fixed field names. Use <code>status</code> to branch and <code>screenshotUrl</code> to fetch the image. Add <code>"detectChanges": true, "monitorKey": "my-watchlist"</code> to get <code>changed</code> and <code>changePercent</code> on repeat runs.</p>
+<h2>Good to know</h2>
+<ul>
+<li>The browser identifies itself as DatasetWorksBot and follows robots.txt, including crawl-delay. Pages that block automated visitors, need a login or show a captcha are reported, not worked around.</li>
+<li>Cookie banners and chat widgets are hidden with CSS. Nothing is clicked or accepted.</li>
+<li>Full-page captures are cut at 8,000 px by default (raise it to 20,000). Very heavy pages are retried once at 3,000 px.</li>
+<li>Videos are not loaded, so players show their poster or a blank box.</li>
+<li>Change detection compares PNG pixels at the same size; height changes count as changed area. Use a different monitor key per watchlist.</li>
+</ul>
+<h2>Related tools by Dataset Works</h2>
+<ul>
+<li><a href="https://apify.com/datasetworks/web-to-text">Web to Text</a>: clean text and Markdown from the same pages, with change monitoring.</li>
+<li><a href="https://apify.com/datasetworks/structured-data-extractor">Website Logo, Favicon &amp; Schema.org Extractor</a>: logos, icons and structured data.</li>
+<li><a href="https://apify.com/datasetworks/url-status-redirect-checker">Bulk URL Status &amp; Redirect Checker</a>: status codes and redirect chains.</li>
+</ul>
+<p>Questions or a site that doesn't render well? Open an issue on this page; we reply within one working day.</p></article><p><a class="btn" href="https://apify.com/datasetworks/website-screenshot" rel="sponsored">Open Website Screenshot &amp; Visual Change Monitor: Bulk URLs on Apify</a></p><h2>Guides</h2><ul><li><a href="/guides/take-bulk-website-screenshots-and-monitor-visual-changes/">Take bulk website screenshots and get told when a page changes</a></li></ul></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>
