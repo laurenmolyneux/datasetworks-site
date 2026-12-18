@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get company logos, favicons and brand colours from a list of domains | Dataset Works</title><meta name="description" content="Turn a list of company websites into logo URLs, the best favicon, brand colour and official social pages, ready for a CRM, a directory or an AI agent."><link rel="canonical" href="https://datasetworks.dev/guides/get-company-logos-and-favicons-from-a-list-of-domains/">
+<meta property="og:title" content="Get company logos, favicons and brand colours from a list of domains | Dataset Works"><meta property="og:description" content="Turn a list of company websites into logo URLs, the best favicon, brand colour and official social pages, ready for a CRM, a directory or an AI agent."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Get company logos, favicons and brand colours from a list of domains</h1><p>A list of company domains is easy to get. Making it look good is harder: a CRM, a partner directory, a comparison page or an internal dashboard all want each company's logo, an icon that is sharp at 64 pixels, the brand colour and a link to the company's LinkedIn page. Collecting those by hand takes a minute per company.</p>
+<h2>What you get</h2>
+<p><a href="/tools/structured-data-extractor/">Website Logo, Favicon &amp; Schema.org Extractor</a> reads each home page once and returns a <code>brand</code> object:</p>
+<ul>
+<li><code>name</code>: the organization name the site publishes in its schema.org markup, or its site name.</li>
+<li><code>logo</code> and <code>logoSource</code>: the official logo from the schema.org Organization <code>logo</code> field (<code>json-ld</code>), or the logo image in the page header (<code>img</code>).</li>
+<li><code>bestIcon</code>: the largest favicon or touch icon, preferring SVG, so it stays sharp in any size.</li>
+<li><code>icons</code>: every favicon, apple-touch-icon and mask-icon, with <code>sizes</code>, <code>type</code> and pixel size.</li>
+<li><code>manifest</code>, <code>themeColor</code> and <code>ogImage</code>: the web app manifest, the brand colour and the share image.</li>
+<li><code>socialProfiles</code>: the company's own LinkedIn company page, X, Facebook, Instagram, YouTube, TikTok and GitHub links. These are left out on personal or profile pages.</li>
+</ul>
+<p>The same row still has the full JSON-LD, Open Graph tags and link preview, so one run covers both brand assets and structured data.</p>
+<h2>Example</h2>
+<p>Input:</p>
+<pre><code class="language-json">{ &quot;urls&quot;: [&quot;apify.com&quot;, &quot;notion.so&quot;, &quot;https://www.ikea.com/gb/en/&quot;] }
+</code></pre>
+<p>For <code>apify.com</code> you get name <code>Apify</code>, logo <code>https://apify.com/img/apify-logo/apify-symbol-200x200.svg</code> from JSON-LD, nine icons, theme colour <code>#020202</code> and five official social profiles. Notion and IKEA return their logos from JSON-LD too; sites without schema.org markup fall back to the header logo image.</p>
+<h2>Tips</h2>
+<ul>
+<li>Bare domains work: <code>stripe.com</code> is read as <code>https://stripe.com/</code>.</li>
+<li>Only need brand assets? Switch off <strong>Include JSON-LD</strong> and <strong>Include microdata</strong> to get smaller rows.</li>
+<li>The tool returns logo URLs, not image copies. Logos are trademarks of their owners: use them to identify the company, as a directory or CRM would.</li>
+<li>robots.txt is respected and sites that refuse automated requests are reported, not bypassed. Failed, skipped and non-HTML pages are free.</li>
+</ul>
+<h2>Price</h2>
+<p>$0.80 per 1,000 pages, with no start fee.</p><p><a class="btn" href="https://apify.com/datasetworks/structured-data-extractor" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

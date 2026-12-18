@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company Name to Website &amp; Domain Finder (Bulk) | Dataset Works</title><meta name="description" content="Turn a list of company names into each company&#x27;s official website and domain. Every match is checked on the company&#x27;s own home page, with a confidence score and"><link rel="canonical" href="https://datasetworks.dev/tools/company-website-finder/">
+<meta property="og:title" content="Company Name to Website &amp; Domain Finder (Bulk) | Dataset Works"><meta property="og:description" content="Turn a list of company names into each company&#x27;s official website and domain. Every match is checked on the company&#x27;s own home page, with a confidence score and"><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><section class="hero"><h1>Company Name to Website &amp; Domain Finder (Bulk)</h1><p>Turn a list of company names into each company&#x27;s official website and domain. Every match is checked on the company&#x27;s own home page, with a confidence score and the evidence. Norway and Finland registers used when you give the country. No search-engine scraping. Misses are free.</p>
+<p><a class="btn" href="https://apify.com/datasetworks/company-website-finder" rel="sponsored">Try it on Apify</a> <span class="price">$0.80 per 1,000 website founds</span></p></section>
+<article><p><strong>Turn a list of company names into each company's official website and domain, checked on the company's own home page, with a confidence score and the evidence for every match.</strong></p>
+<p>Paste company names, optionally with a 2-letter country code. For each one the tool tries the domains the name spells (for example <code>marksandspencer.com</code>, <code>bancosantander.es</code>, <code>ocadogroup.com</code>), opens each live home page and checks whether its site name, schema.org organisation name, page title or copyright line matches the company. For Norwegian and Finnish companies it also reads the website listed in the official company register. Parked and for-sale domains are thrown out. No search engine is scraped.</p>
+<h2>Sample output</h2>
+<table>
+<thead>
+<tr>
+<th>input</th>
+<th>status</th>
+<th>domain</th>
+<th>confidence</th>
+<th>source</th>
+<th>evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marks &amp; Spencer, GB</td>
+<td>found</td>
+<td>marksandspencer.com</td>
+<td>0.96</td>
+<td>domain-check</td>
+<td>site name matches, schema.org name matches, page title matches</td>
+</tr>
+<tr>
+<td>Ocado Group plc, GB</td>
+<td>found</td>
+<td>ocadogroup.com</td>
+<td>0.83</td>
+<td>domain-check</td>
+<td>schema.org name matches, page title matches, copyright line matches</td>
+</tr>
+<tr>
+<td>Equinor ASA, NO</td>
+<td>found</td>
+<td>equinor.com</td>
+<td>1</td>
+<td>registry-no</td>
+<td>website listed in the Norwegian company register, site name matches</td>
+</tr>
+<tr>
+<td>Nokia Oyj, FI</td>
+<td>found</td>
+<td>nokia.com</td>
+<td>1</td>
+<td>registry-fi</td>
+<td>website listed in the Finnish company register</td>
+</tr>
+<tr>
+<td>Banco Santander, ES</td>
+<td>found</td>
+<td>bancosantander.es</td>
+<td>1</td>
+<td>domain-check</td>
+<td>site name matches, .es matches country</td>
+</tr>
+<tr>
+<td>Tesco PLC, GB</td>
+<td>low-confidence</td>
+<td>tesco.co.uk</td>
+<td>0.55</td>
+<td>domain-check</td>
+<td>home page blocked by robots.txt, not opened</td>
+</tr>
+</tbody>
+</table>
+<p>Each row also has <code>companyName</code>, <code>country</code>, <code>website</code> (the final home page URL after redirects), <code>siteName</code>, <code>siteTitle</code>, <code>description</code>, <code>registryId</code> (for register matches), <code>candidates</code> (up to 3 other domains checked, with scores), <code>error</code> and <code>checkedAt</code>.</p>
+<p><code>status</code> is <code>found</code> (confidence at or above your minimum), <code>low-confidence</code> (best guess below it, returned free so you can review it) or <code>not-found</code>.</p>
+<h2>How to use</h2>
+<ol>
+<li>Paste names into <strong>Company names</strong>, one per line. Add a country code after a comma (<code>Zalando SE, DE</code>) to also check that country's domains (<code>.de</code>, <code>.co.uk</code>, <code>.com.au</code> and so on) and, for NO and FI, the company register.</li>
+<li>Optional: set a <strong>Default country</strong> for the whole list and choose a <strong>Minimum confidence</strong> (0.6 by default).</li>
+<li>Run, then export as CSV, Excel or JSON, or call it from the API.</li>
+</ol>
+<h2>Use cases</h2>
+<ul>
+<li><strong>CRM and lead list clean-up:</strong> add the website and domain to a list of company names from a trade show, tender award list or registry export.</li>
+<li><strong>Data enrichment pipelines:</strong> get a domain first, then feed it to tech-stack, DNS or logo lookups.</li>
+<li><strong>Supplier and competitor lists:</strong> match company names from public tenders or registers to their websites.</li>
+<li><strong>AI agents:</strong> let an agent resolve "which website belongs to this company?" with evidence it can show.</li>
+</ul>
+<h2>Pricing</h2>
+<p><strong>$0.80 per 1,000 websites found</strong> ($0.0008 per <code>found</code> row), with no start fee. Low-confidence and not-found rows are free. Platform usage is included.</p>
+<h2>For AI agents</h2>
+<p>Call it via the Apify API or MCP server with <code>{"companies": ["Stripe", "Zalando SE, DE"]}</code>. You get one object per company with fixed field names. Branch on <code>status</code>, use <code>domain</code> and <code>confidence</code>, and show <code>evidence</code> to explain the match.</p>
+<h2>Limits</h2>
+<p>The tool finds websites whose domain spells the company name (or its first word, or the name with "Group" or "Holdings"). Companies on unrelated domains, very generic names, and sites whose robots.txt blocks automated clients or that return 403 to them are reported as <code>low-confidence</code> rather than guessed. Big brands and companies with distinctive names match best.</p>
+<h2>Data and responsibility</h2>
+<p>Only company names are processed, and only company websites are returned: no personal data, emails or people. The tool identifies itself honestly as DatasetWorksBot, respects each site's robots.txt and crawl delay, sends one request at a time to each site, reads at most 256 KB of each home page and never logs in or bypasses captchas or blocks. Register data: Brønnøysund Register Centre (Norway, NLOD) and PRH/YTJ (Finland, CC BY 4.0).</p>
+<h2>Support</h2>
+<p>Need another country register or field? Open an issue on this page and we'll reply within one working day.</p>
+<p>Built and maintained by <strong>Dataset Works</strong>.</p></article><p><a class="btn" href="https://apify.com/datasetworks/company-website-finder" rel="sponsored">Open Company Name to Website &amp; Domain Finder (Bulk) on Apify</a></p><h2>Guides</h2><ul><li><a href="/guides/find-company-websites-from-a-list-of-company-names/">Find company websites and domains from a list of company names</a></li></ul></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>
