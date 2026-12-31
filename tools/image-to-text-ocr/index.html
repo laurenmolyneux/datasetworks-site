@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image to Text OCR, QR Code &amp; Barcode Reader: Bulk Images | Dataset Works</title><meta name="description" content="Extract text from images at public URLs (PNG, JPG, WebP, GIF, TIFF, AVIF, SVG) with OCR in 100+ languages. Returns full text, lines and words with confidence an"><link rel="canonical" href="https://datasetworks.dev/tools/image-to-text-ocr/">
+<meta property="og:title" content="Image to Text OCR, QR Code &amp; Barcode Reader: Bulk Images | Dataset Works"><meta property="og:description" content="Extract text from images at public URLs (PNG, JPG, WebP, GIF, TIFF, AVIF, SVG) with OCR in 100+ languages. Returns full text, lines and words with confidence an"><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><section class="hero"><h1>Image to Text OCR, QR Code &amp; Barcode Reader: Bulk Images</h1><p>Extract text from images at public URLs (PNG, JPG, WebP, GIF, TIFF, AVIF, SVG) with OCR in 100+ languages. Returns full text, lines and words with confidence and bounding boxes. Images with no text are free. Respects robots.txt.</p>
+<p><a class="btn" href="https://apify.com/datasetworks/image-to-text-ocr" rel="sponsored">Try it on Apify</a> <span class="price">$2.50 per 1,000 image with text reads + $0.80 per 1,000 image with codes (codes-only mode)s</span></p></section>
+<article><p><strong>Read the text in images at public URLs (PNG, JPG, WebP, GIF, BMP, TIFF, AVIF and SVG) with OCR in 100+ languages, and get clean text plus every line and word with its confidence and position. It also decodes QR codes and barcodes (QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128, Code 39, ITF and more) in the same pass.</strong></p>
+<p>Give it links to images: scanned pages, receipts, invoices, screenshots, product photos, labels, signs, charts or slides. It downloads each image, fixes rotation from the camera, puts transparent images on white, enlarges small images and runs Tesseract OCR. You get the full text, ready for an LLM, a search index or a spreadsheet, plus lines and (if you want) words with bounding boxes for highlighting, redaction or layout work. Any QR codes and barcodes in the image are decoded too, with their format, content and position. Switch <strong>What to read</strong> to <em>QR codes and barcodes only</em> for fast, cheap bulk decoding of product barcodes, shipping labels, tickets or QR links. Images with nothing found are free.</p>
+<h2>Sample output</h2>
+<table>
+<thead>
+<tr>
+<th>url</th>
+<th>format</th>
+<th>width × height</th>
+<th>confidence</th>
+<th>wordCount</th>
+<th>text (start)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://tesseract.projectnaptha.com/img/eng_bw.png</td>
+<td>png</td>
+<td>1486 × 668</td>
+<td>92</td>
+<td>58</td>
+<td><code>Mild Splendour of the various-vested Night! Mother of wildly-working visions! hail ...</code></td>
+</tr>
+<tr>
+<td>https://raw.githubusercontent.com/tesseract-ocr/test/main/testing/phototest.tif</td>
+<td>tiff</td>
+<td>640 × 480</td>
+<td>94</td>
+<td>60</td>
+<td><code>This is a lot of 12 point text to test the ocr code and see if it works on all types of file format. ...</code></td>
+</tr>
+<tr>
+<td>https://raw.githubusercontent.com/naptha/tesseract.js/master/benchmarks/data/meditations.jpg</td>
+<td>jpeg</td>
+<td>1955 × 3036</td>
+<td>92</td>
+<td>258</td>
+<td><code>MARCUS AURELIUS ANTONINUS. I. From my grandfather Verus [I learned] good morals ...</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each line looks like <code>{"text": "Mild Splendour of the various-vested Night!", "confidence": 95, "bbox": {"x": 38, "y": 34, "width": 1256, "height": 77}}</code>, with positions in the original image's pixels.</p>
+<p>QR codes and barcodes come back in <code>codes</code>, for example <code>[{"format": "QRCode", "text": "https://datasetworks.dev/?q=1", "contentType": "Text", "errorCorrection": "L", "bbox": {"x": 66, "y": 66, "width": 100, "height": 100}, "orientation": 0}, {"format": "EAN13", "text": "5901234123457", ...}]</code>, with <code>codeCount</code>. Codes are blanked out before OCR so their patterns don't turn into junk text.</p>
+<p>Each result also has <code>status</code>, <code>finalUrl</code>, <code>httpStatus</code>, <code>fileSizeBytes</code>, <code>languages</code>, <code>lineCount</code>, <code>hasText</code>, <code>fetchedAt</code> and, if you ask for them, <code>lines</code> and <code>words</code>.</p>
+<h2>How to use</h2>
+<ol>
+<li>Paste one or more direct image links into <strong>Image URLs</strong>.</li>
+<li>Optional: choose <strong>What to read</strong> (text and codes, text only, or codes only) and limit <strong>Barcode formats</strong> (e.g. <code>QRCode</code>, <code>EAN13</code>, <code>Code128</code>). Set <strong>Languages</strong> (Tesseract codes such as <code>eng</code>, <code>deu</code>, <code>fra</code>, <code>spa</code>, <code>por</code>, <code>ita</code>, <code>nld</code>, <code>pol</code>, <code>tur</code>, <code>rus</code>, <code>ara</code>, <code>hin</code>, <code>chi_sim</code>, <code>jpn</code>, <code>kor</code>; up to 5 at once), pick <strong>Text layout</strong> (Sparse for signs, labels and photos), turn on <strong>Include words</strong>, or set a <strong>Minimum confidence</strong>.</li>
+<li>Run, then export as JSON, CSV or Excel, or read results via the API.</li>
+</ol>
+<p>Images that can't be read are listed with <code>status: "failed"</code> or <code>"skipped"</code> and a reason, and are not charged.</p>
+<h2>Pricing</h2>
+<p><strong>$2.50 per 1,000 images with text or codes</strong> ($0.0025 per image, any size, QR codes and barcodes included).</p>
+<p><strong>QR codes and barcodes only: $0.80 per 1,000 images with at least one code</strong> ($0.0008 per image).</p>
+<p>No start fee. Images where nothing is found, failed downloads, web pages instead of images and images skipped by robots.txt are free. Platform usage is included.</p>
+<h2>For AI agents</h2>
+<p>Call it through the Apify API or the Apify MCP server with <code>{"imageUrls": [{"url": "https://example.com/receipt.jpg"}], "includeLines": false}</code> and read <code>text</code> (and <code>codes</code>) from the result. For codes only, send <code>{"imageUrls": [...], "mode": "codes"}</code> and read <code>codes[].text</code>. Every result has the same fields, and errors come back as data rather than crashes, so agents can handle them. Use <code>confidence</code> to decide whether to trust a result, and <code>lines[].bbox</code> to point at where text sits. For PDFs and Office files with a text layer, use <a href="https://apify.com/datasetworks/pdf-to-text">PDF, Word, Excel &amp; PowerPoint to Text</a>; to capture a web page as an image first, use <a href="https://apify.com/datasetworks/website-screenshot">Bulk Website Screenshot</a>.</p>
+<h2>Tips and limits</h2>
+<ul>
+<li>Works best on printed text: documents, receipts, screenshots, slides, labels. Handwriting and stylised logos read poorly.</li>
+<li>Only the first frame of animated GIFs and multi-page TIFFs is read.</li>
+<li>Barcodes need to be reasonably sharp and not too small: at least about 2 pixels per bar or QR module. Damaged or very blurred codes are skipped rather than guessed.</li>
+<li>UPC-A barcodes come back as <code>EAN13</code> with a leading 0 (the same number). Rotated and inverted (light on dark) codes are handled.</li>
+<li>Very large images are scaled to about 8 megapixels, which is plenty for OCR.</li>
+<li>English is built in. Other languages are loaded at the start of the run, which adds a few seconds.</li>
+<li>The tool needs 1 GB of memory (the default). More memory makes big batches faster.</li>
+</ul>
+<h2>Data and responsibility</h2>
+<p>The tool fetches only public images, identifies itself honestly as DatasetWorksBot, follows robots.txt and crawl delays, and never logs in or gets around captchas or blocks. It does not identify people or faces. You are responsible for how you use the text you extract, including copyright and any personal data in the images you choose.</p>
+<h2>Support</h2>
+<p>Found a bug or need a feature? Open an issue on this page and we'll reply within one working day.</p>
+<p>Built and maintained by <strong>Dataset Works</strong>.</p></article><p><a class="btn" href="https://apify.com/datasetworks/image-to-text-ocr" rel="sponsored">Open Image to Text OCR, QR Code &amp; Barcode Reader: Bulk Images on Apify</a></p><h2>Guides</h2><ul><li><a href="/guides/read-qr-codes-and-barcodes-from-images-in-bulk/">Read QR codes and barcodes from images in bulk</a></li></ul></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

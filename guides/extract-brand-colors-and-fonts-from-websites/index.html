@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extract brand colours and fonts from a list of websites | Dataset Works</title><meta name="description" content="Get each website&#x27;s primary brand colour, accent colours, full palette and main fonts in bulk, read from its own CSS, for brand kits, mockups and theming."><link rel="canonical" href="https://datasetworks.dev/guides/extract-brand-colors-and-fonts-from-websites/">
+<meta property="og:title" content="Extract brand colours and fonts from a list of websites | Dataset Works"><meta property="og:description" content="Get each website&#x27;s primary brand colour, accent colours, full palette and main fonts in bulk, read from its own CSS, for brand kits, mockups and theming."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Extract brand colours and fonts from a list of websites</h1><p>Designers, agencies and product teams often need a company's brand colours and typeface: to mock up a pitch, theme a white-label portal for a new client, build a partner directory, or compare competitors' visual identities. Opening each site in browser dev tools and copying hex codes takes minutes per company.</p>
+<p>The Website Logo, Brand Colors, Fonts &amp; Schema.org Extractor does it for a whole list at once.</p>
+<h2>How it works</h2>
+<ol>
+<li>Paste your URLs or bare domains (for example <code>stripe.com</code>, <code>gov.uk</code>) into <strong>URLs</strong>.</li>
+<li>Switch on <strong>Include brand colours and fonts</strong>.</li>
+<li>Run it and open the <strong>Brand colours &amp; fonts</strong> view, or export JSON, CSV or Excel.</li>
+</ol>
+<p>For each page the tool reads the inline CSS and up to four linked stylesheets (the site's own first). It resolves CSS variables, converts hex, rgb(), hsl(), oklch() and named colours to <code>#rrggbb</code>, and counts how often each colour is used.</p>
+<h2>What you get</h2>
+<ul>
+<li><code>colors.primary</code>: the likely main brand colour, with <code>primarySource</code> saying where it came from (a CSS variable such as <code>--brand</code> or <code>--color-primary</code>, the theme colour, or the most-used accent).</li>
+<li><code>colors.accents</code>: up to six non-neutral colours ranked by use.</li>
+<li><code>colors.palette</code>: the twelve most-used colours with a <code>neutral</code> flag for whites, greys and near-black.</li>
+<li><code>colors.brandVariables</code>: CSS variables named primary, brand, accent, theme or CTA, resolved to hex.</li>
+<li><code>colors.fonts</code>: the main font families, with <code>webFont</code> true when the site loads them itself.</li>
+</ul>
+<p>The same row also has the logo, favicons, theme colour and social profile links from the <code>brand</code> object, so one run gives you a basic brand kit per company.</p>
+<h2>Example</h2>
+<p>In a test run, <code>gov.uk</code> returned primary <code>#1d70b8</code> from <code>--govuk-brand-colour</code> and the font GDS Transport, <code>stripe.com</code> returned <code>#533afd</code>, and <code>github.com</code> returned <code>#0969da</code>.</p>
+<h2>Fair use</h2>
+<p>robots.txt is respected for every page and stylesheet, each site gets one request at a time, and Google-hosted stylesheets such as Google Fonts are never requested. Sites that block automated requests are reported, not bypassed. Pricing is $0.80 per 1,000 pages, and colours and fonts cost nothing extra.</p><p><a class="btn" href="https://apify.com/datasetworks/structured-data-extractor" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

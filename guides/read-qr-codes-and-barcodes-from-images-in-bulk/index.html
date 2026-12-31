@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read QR codes and barcodes from images in bulk | Dataset Works</title><meta name="description" content="Decode QR codes, EAN/UPC product barcodes, Code 128 and Data Matrix from a list of image URLs in one run, with or without the text around them."><link rel="canonical" href="https://datasetworks.dev/guides/read-qr-codes-and-barcodes-from-images-in-bulk/">
+<meta property="og:title" content="Read QR codes and barcodes from images in bulk | Dataset Works"><meta property="og:description" content="Decode QR codes, EAN/UPC product barcodes, Code 128 and Data Matrix from a list of image URLs in one run, with or without the text around them."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Read QR codes and barcodes from images in bulk</h1><p>Phone apps read one QR code at a time. If you have a folder of product photos, shipping labels, scanned forms or event tickets online, you want a tool that takes the list and hands back every code it finds.</p>
+<h2>What you get</h2>
+<p><a href="/tools/image-to-text-ocr/">Image to Text OCR, QR Code &amp; Barcode Reader</a> downloads each image and decodes every QR code and barcode in it. One row per image, with a <code>codes</code> list:</p>
+<ul>
+<li><code>format</code>: <code>QRCode</code>, <code>DataMatrix</code>, <code>Aztec</code>, <code>PDF417</code>, <code>EAN13</code>, <code>EAN8</code>, <code>UPCE</code>, <code>Code128</code>, <code>Code39</code>, <code>ITF</code>, <code>Codabar</code>, <code>DataBar</code> and more.</li>
+<li><code>text</code>: the decoded content (a URL, a product number, a tracking code).</li>
+<li><code>bbox</code>: where the code sits in the image, in pixels.</li>
+<li><code>errorCorrection</code> for QR codes.</li>
+</ul>
+<p>Several codes in one image are all returned. Images with no code are free.</p>
+<h2>Codes only, fast and cheap</h2>
+<p>Set <strong>What to read</strong> to <em>QR codes and barcodes only</em>:</p>
+<pre><code class="language-json">{
+  &quot;imageUrls&quot;: [
+    { &quot;url&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg&quot; },
+    { &quot;url&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/8/84/EAN13.svg&quot; }
+  ],
+  &quot;mode&quot;: &quot;codes&quot;
+}
+</code></pre>
+<p>This skips OCR, so a batch of images takes seconds. It costs $0.0008 per image where a code was found.</p>
+<h2>Codes and text together</h2>
+<p>Leave <strong>What to read</strong> on <em>Text and QR codes / barcodes</em> to get the printed text (OCR, 100+ languages) and the codes in one pass, for labels, receipts and packaging. The codes are blanked out before OCR, so their bars don't turn into junk characters in <code>text</code>. This costs $0.0025 per image with text or codes.</p>
+<h2>Only some formats</h2>
+<p>To ignore everything except, say, product barcodes, set <strong>Barcode formats</strong> to <code>EAN13</code>, <code>EAN8</code> and <code>UPCE</code>. Names are forgiving: <code>qr</code>, <code>QR code</code> and <code>QRCode</code> all work. UPC-A codes come back as <code>EAN13</code> with a leading 0, which is the same number.</p>
+<h2>Tips</h2>
+<ul>
+<li>Codes need to be reasonably sharp: about 2 pixels per bar or QR square at least. Rotated and inverted (light on dark) codes are handled.</li>
+<li>Use direct image links (PNG, JPG, WebP, GIF, TIFF, AVIF or SVG), not the web page that shows the image. To read codes shown on a web page, take a screenshot first with <a href="/tools/website-screenshot/">Website Screenshot</a>.</li>
+<li>The tool follows robots.txt and identifies itself as DatasetWorksBot.</li>
+</ul><p><a class="btn" href="https://apify.com/datasetworks/image-to-text-ocr" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to turn a whole docs site into Markdown, RAG chunks and llms.txt | Dataset Works</title><meta name="description" content="Give one start URL, read the site&#x27;s sitemap, and get every page as clean Markdown, heading-aware chunks for embeddings, plus ready-made llms.txt and llms-full.t"><link rel="canonical" href="https://datasetworks.dev/guides/turn-a-docs-site-into-markdown-chunks-and-llms-txt/">
+<meta property="og:title" content="How to turn a whole docs site into Markdown, RAG chunks and llms.txt | Dataset Works"><meta property="og:description" content="Give one start URL, read the site&#x27;s sitemap, and get every page as clean Markdown, heading-aware chunks for embeddings, plus ready-made llms.txt and llms-full.t"><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>How to turn a whole docs site into Markdown, RAG chunks and llms.txt</h1><p>Feeding a product's documentation, a help centre or a blog into an AI assistant usually means writing a crawler, stripping menus and footers, and then splitting the text into chunks your embedding model can take. The Web to Markdown tool now does all three in one run.</p>
+<h2>What you get</h2>
+<p>One row per page with <code>url</code>, <code>title</code>, <code>description</code>, <code>wordCount</code> and clean <code>markdown</code> (headings, lists, links, code blocks and tables kept). Turn on chunks and each row also gets a <code>chunks</code> array: pieces of about the size you choose, split at headings and paragraphs, each carrying its <code>heading</code> path such as <code>Guide &gt; Install &gt; Linux</code>, so a retrieved chunk still knows where it came from.</p>
+<p>Turn on llms.txt and the run also saves two files to its key-value store:</p>
+<ul>
+<li><code>llms.txt</code>: an index with the title, link and description of every converted page, in the <a href="https://llmstxt.org/">llms.txt</a> format.</li>
+<li><code>llms-full.txt</code>: every page's Markdown in one file, ready to paste into a model's context or upload to a project.</li>
+</ul>
+<h2>How to run it</h2>
+<ol>
+<li>Open the tool on Apify and put the docs home page in <strong>URLs</strong>, for example <code>https://docs.example.com/</code> (or <code>https://example.com/docs/</code> for one section only).</li>
+<li>Turn on <strong>Find pages from the sitemap</strong>. The tool reads the sitemap listed in robots.txt or at <code>/sitemap.xml</code> (sitemap indexes and <code>.gz</code> files included) and keeps pages under your start folder.</li>
+<li>Set <strong>Max pages</strong> (for example 500), and use <strong>Skip URLs matching</strong> for noise such as <code>*/tag/*</code> or <code>*?page=*</code>.</li>
+<li>Set <strong>RAG chunk size</strong> to 1000-2000 characters and, if you like, a small <strong>Chunk overlap</strong>.</li>
+<li>Turn on <strong>Create llms.txt and llms-full.txt</strong> and run. The Output tab links to both files.</li>
+</ol>
+<p>No sitemap? Leave it off and set <strong>Follow links</strong> to 1 or 2 instead: the tool follows links within the same site section.</p>
+<p>Example input:</p>
+<pre><code class="language-json">{
+  &quot;startUrls&quot;: [{ &quot;url&quot;: &quot;https://docs.apify.com/academy/&quot; }],
+  &quot;useSitemap&quot;: true,
+  &quot;maxPages&quot;: 200,
+  &quot;excludeUrlPatterns&quot;: [&quot;*/tag/*&quot;],
+  &quot;chunkSize&quot;: 1500,
+  &quot;chunkOverlap&quot;: 100,
+  &quot;createLlmsTxt&quot;: true
+}
+</code></pre>
+<h2>Keep it fresh</h2>
+<p>Schedule the same input weekly with <strong>Only return new or changed pages</strong> on. Unchanged pages are skipped and not charged, so you re-embed only what changed.</p>
+<h2>Cost</h2>
+<p>$1 per 1,000 pages converted. Chunks and llms.txt files are free, and failed, skipped or robots-blocked pages are not charged. A 200-page docs site costs about $0.20.</p>
+<h2>Good to know</h2>
+<p>The tool reads the HTML a site sends, without a browser, so it is fast and cheap but sites that only render content with JavaScript return little text. It identifies itself as DatasetWorksBot, follows robots.txt and crawl delays, and never logs in.</p><p><a class="btn" href="https://apify.com/datasetworks/web-to-text" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

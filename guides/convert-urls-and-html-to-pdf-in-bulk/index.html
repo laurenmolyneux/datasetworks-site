@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convert web pages and HTML templates to PDF in bulk | Dataset Works</title><meta name="description" content="Turn a list of URLs, or your own HTML invoices and reports, into paged PDFs with selectable text in one run, with paper size, margins and print CSS options."><link rel="canonical" href="https://datasetworks.dev/guides/convert-urls-and-html-to-pdf-in-bulk/">
+<meta property="og:title" content="Convert web pages and HTML templates to PDF in bulk | Dataset Works"><meta property="og:description" content="Turn a list of URLs, or your own HTML invoices and reports, into paged PDFs with selectable text in one run, with paper size, margins and print CSS options."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Convert web pages and HTML templates to PDF in bulk</h1><p>Saving a page as PDF from a browser works for one page. For a hundred pages, or for invoices and reports you generate as HTML every day, you want a tool that takes a list and hands back the files.</p>
+<h2>What you get</h2>
+<p><a href="/tools/website-screenshot/">Website Screenshot, URL &amp; HTML to PDF</a> opens each URL (or your HTML) in a real Chrome browser and prints it to PDF. One row per document:</p>
+<ul>
+<li><code>screenshotUrl</code>: a link to the PDF in your run's storage.</li>
+<li><code>pdfPages</code> and <code>paperFormat</code>, so you can check the length and size at a glance.</li>
+<li><code>title</code>, <code>statusCode</code> and <code>finalUrl</code> for URLs, or <code>htmlName</code> for your own HTML.</li>
+<li><code>status</code>: <code>ok</code>, <code>http-error</code>, <code>failed</code>, <code>skipped</code> (robots.txt) or <code>invalid</code>. Only <code>ok</code> rows are charged.</li>
+</ul>
+<p>The text in the PDF stays selectable and searchable, unlike a screenshot.</p>
+<h2>Convert a list of URLs</h2>
+<pre><code class="language-json">{
+  &quot;urls&quot;: [&quot;https://www.gov.uk/&quot;, &quot;https://en.wikipedia.org/wiki/PDF&quot;],
+  &quot;format&quot;: &quot;pdf&quot;,
+  &quot;pdfPaperFormat&quot;: &quot;A4&quot;,
+  &quot;pdfMediaType&quot;: &quot;screen&quot;
+}
+</code></pre>
+<p>Use <code>"pdfMediaType": "print"</code> when a site has a print stylesheet and you want the cleaner printed look. Turn <code>pdfPrintBackground</code> off to save ink-heavy backgrounds, and set <code>pdfLandscape</code> for wide tables.</p>
+<h2>Convert your own HTML</h2>
+<p>Send HTML instead of URLs, for example invoices, certificates or weekly reports built from a template:</p>
+<pre><code class="language-json">{
+  &quot;format&quot;: &quot;pdf&quot;,
+  &quot;pdfPaperFormat&quot;: &quot;Letter&quot;,
+  &quot;htmlInputs&quot;: [
+    { &quot;name&quot;: &quot;invoice-001&quot;, &quot;html&quot;: &quot;&lt;h1&gt;Invoice 001&lt;/h1&gt;&lt;p&gt;Total £10&lt;/p&gt;&quot; },
+    { &quot;name&quot;: &quot;invoice-002&quot;, &quot;html&quot;: &quot;&lt;h1&gt;Invoice 002&lt;/h1&gt;&lt;p&gt;Total £25&lt;/p&gt;&quot; }
+  ]
+}
+</code></pre>
+<p>Each file is saved under its <code>name</code>. Images, CSS and web fonts linked from your HTML are loaded from the web; local files are not.</p>
+<h2>Screenshots of one element</h2>
+<p>The same tool also saves PNG or JPEG screenshots. Set <code>captureSelector</code> to a CSS selector such as <code>#pricing</code> to capture only that part of the page, which is handy for pricing tables, charts and product cards.</p>
+<h2>Cost</h2>
+<p>$0.004 per PDF or screenshot, with no start fee. Pages that fail, return an error or are blocked by robots.txt are free. 1,000 PDFs cost $4.</p>
+<h2>Good to know</h2>
+<ul>
+<li>The browser identifies itself as DatasetWorksBot and respects robots.txt. Pages behind a login or a captcha are reported, not worked around.</li>
+<li>Cookie banners and chat bubbles are hidden with CSS before printing.</li>
+<li>Call it from an AI agent through the Apify API or MCP server with <code>{"urls": [...], "format": "pdf"}</code>.</li>
+</ul><p><a class="btn" href="https://apify.com/datasetworks/website-screenshot" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>
