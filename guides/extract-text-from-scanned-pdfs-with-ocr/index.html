@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to extract text from scanned PDFs with OCR, in bulk | Dataset Works</title><meta name="description" content="Paste links to scanned or image-only PDFs and get clean, searchable text back, page by page, in 100+ languages. You pay for OCR only on pages that need it."><link rel="canonical" href="https://datasetworks.dev/guides/extract-text-from-scanned-pdfs-with-ocr/">
+<meta property="og:title" content="How to extract text from scanned PDFs with OCR, in bulk | Dataset Works"><meta property="og:description" content="Paste links to scanned or image-only PDFs and get clean, searchable text back, page by page, in 100+ languages. You pay for OCR only on pages that need it."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>How to extract text from scanned PDFs with OCR, in bulk</h1><p>Plenty of the PDFs that matter are scans: old contracts, council minutes, tender packs, invoices, archived reports. They look like documents, but there is no text inside, so search, copy-paste and AI models all come back empty.</p>
+<p>The PDF to Text tool now reads those pages with built-in OCR. Give it the links and it returns the text, page by page, ready for search, a spreadsheet or an LLM.</p>
+<h2>What you get</h2>
+<p>For each file: the full <code>text</code>, <code>pageCount</code>, <code>wordCount</code>, <code>ocrPages</code> (how many pages were read by OCR), <code>ocrConfidence</code> (0-100) and, if you ask, the text of each page with an <code>ocr: true</code> flag on scanned ones. Pages that already have a text layer are read directly, which is faster and exact.</p>
+<h2>How to do it</h2>
+<ol>
+<li>Open <a href="https://apify.com/datasetworks/pdf-to-text">PDF to Text with OCR</a> and paste your PDF links into <strong>Document URLs</strong>.</li>
+<li>Leave <strong>OCR for scanned pages</strong> on <strong>Auto</strong>. Use <strong>Always</strong> only if a PDF has a broken or garbled text layer.</li>
+<li>If the documents are not in English, add <strong>OCR languages</strong>, for example <code>deu</code>, <code>fra</code>, <code>spa</code>, <code>por</code>, <code>ita</code>, <code>nld</code>, <code>pol</code>, <code>chi_sim</code> or <code>jpn</code> (up to 5).</li>
+<li>Turn on <strong>Include text per page</strong> if you need to cite page numbers, or set a <strong>Chunk size</strong> to get RAG-ready pieces.</li>
+<li>Run it and export as JSON, CSV or Excel, or call it from the API or an AI agent through the Apify MCP server.</li>
+</ol>
+<h2>Cost</h2>
+<p>$0.003 per document, plus $0.005 per page read by OCR. Text-layer pages and blank pages are not charged for OCR, and <strong>Max OCR pages per file</strong> (default 50) caps the bill on long scans. A 20-page scanned report costs about $0.10.</p>
+<h2>Good to know</h2>
+<p>OCR quality follows scan quality: clean 200-300 dpi scans come back near-perfect, while faint, skewed or handwritten pages score low on <code>ocrConfidence</code>. The tool only fetches public files, follows robots.txt and never logs in.</p><p><a class="btn" href="https://apify.com/datasetworks/pdf-to-text" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

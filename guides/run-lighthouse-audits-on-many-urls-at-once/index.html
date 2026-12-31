@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to run Lighthouse audits on many URLs at once | Dataset Works</title><meta name="description" content="Score hundreds of pages for performance, Core Web Vitals, accessibility and SEO in one run, on mobile and desktop, with no PageSpeed API key."><link rel="canonical" href="https://datasetworks.dev/guides/run-lighthouse-audits-on-many-urls-at-once/">
+<meta property="og:title" content="How to run Lighthouse audits on many URLs at once | Dataset Works"><meta property="og:description" content="Score hundreds of pages for performance, Core Web Vitals, accessibility and SEO in one run, on mobile and desktop, with no PageSpeed API key."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>How to run Lighthouse audits on many URLs at once</h1><p>Lighthouse is the audit engine inside Chrome DevTools and PageSpeed Insights. It is great for one page, but slow when you need scores for a whole site, a client list or every competitor homepage.</p>
+<p>The Bulk Lighthouse Audit tool runs the same open-source Lighthouse on Apify for a list of URLs, one fresh Chrome per page, and gives you one clean row per page and device.</p>
+<h2>What you get</h2>
+<ul>
+<li>Four scores from 0 to 100: performance, accessibility, best practices and SEO.</li>
+<li>Core Web Vitals and speed metrics: LCP, CLS, total blocking time, first contentful paint, speed index, server response time.</li>
+<li>The top fixes, with estimated time and bytes saved (for example "Reduce unused JavaScript: 910 KiB").</li>
+<li>The checks each page fails, worst first, per category.</li>
+<li>Optional full HTML Lighthouse reports.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Open <a href="https://apify.com/datasetworks/lighthouse-audit">Bulk Lighthouse Audit</a> and paste your URLs, one per line.</li>
+<li>Choose mobile, desktop or both. Mobile uses Lighthouse's standard slow-4G phone profile, like PageSpeed Insights.</li>
+<li>Run it and export the table as CSV, Excel or JSON. Schedule it weekly to catch regressions after releases.</li>
+</ol>
+<h2>Tips</h2>
+<ul>
+<li>Lab scores move a few points between runs, as they do in Chrome. Compare trends, not single numbers.</li>
+<li>Use <code>failedAudits</code> as a ready-made to-do list for developers, and <code>opportunities</code> to rank speed work by impact.</li>
+<li>Pair it with the <a href="https://apify.com/datasetworks/website-seo-audit">Website SEO Audit</a> to crawl a site for broken links and meta tags, then run Lighthouse on the key templates.</li>
+</ul>
+<h2>Cost</h2>
+<p>$0.015 per page per device, with no start fee. Pages that fail to load or are blocked by robots.txt are free.</p><p><a class="btn" href="https://apify.com/datasetworks/lighthouse-audit" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk Lighthouse Audit: Core Web Vitals, SEO &amp; Accessibility | Dataset Works</title><meta name="description" content="Run open-source Lighthouse on many URLs at once, mobile and desktop. Get performance, accessibility, best-practices and SEO scores, Core Web Vitals, top fixes a"><link rel="canonical" href="https://datasetworks.dev/tools/lighthouse-audit/">
+<meta property="og:title" content="Bulk Lighthouse Audit: Core Web Vitals, SEO &amp; Accessibility | Dataset Works"><meta property="og:description" content="Run open-source Lighthouse on many URLs at once, mobile and desktop. Get performance, accessibility, best-practices and SEO scores, Core Web Vitals, top fixes a"><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><section class="hero"><h1>Bulk Lighthouse Audit: Core Web Vitals, SEO &amp; Accessibility</h1><p>Run open-source Lighthouse on many URLs at once, mobile and desktop. Get performance, accessibility, best-practices and SEO scores, Core Web Vitals, top fixes and failed checks in one table. No Google API key. Respects robots.txt.</p>
+<p><a class="btn" href="https://apify.com/datasetworks/lighthouse-audit" rel="sponsored">Try it on Apify</a> <span class="price">$0.01 per page audited</span></p></section>
+<article><p><strong>Run Google's open-source Lighthouse on hundreds of pages in one go, on mobile and desktop, and get every score, Core Web Vitals and the top fixes in one clean table. No PageSpeed API key needed.</strong></p>
+<p>Paste a list of URLs. For each page and device the tool starts a fresh Chrome on Apify, runs a full Lighthouse audit (the same engine behind PageSpeed Insights lab data and Chrome DevTools), and returns one row with the four category scores, the speed metrics, the biggest savings opportunities and the checks the page fails. Optionally save the full HTML Lighthouse report for each page.</p>
+<h2>Sample output</h2>
+<table>
+<thead>
+<tr>
+<th>url</th>
+<th>formFactor</th>
+<th>status</th>
+<th>performance</th>
+<th>accessibility</th>
+<th>bestPractices</th>
+<th>seo</th>
+<th>largestContentfulPaintMs</th>
+<th>cumulativeLayoutShift</th>
+<th>totalBlockingTimeMs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://www.wikipedia.org/</td>
+<td>mobile</td>
+<td>ok</td>
+<td>92</td>
+<td>95</td>
+<td>100</td>
+<td>92</td>
+<td>2000</td>
+<td>0</td>
+<td>292</td>
+</tr>
+<tr>
+<td>https://www.wikipedia.org/</td>
+<td>desktop</td>
+<td>ok</td>
+<td>100</td>
+<td>95</td>
+<td>100</td>
+<td>92</td>
+<td>598</td>
+<td>0</td>
+<td>24</td>
+</tr>
+<tr>
+<td>https://www.gov.uk/</td>
+<td>mobile</td>
+<td>ok</td>
+<td>77</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>1677</td>
+<td>0.565</td>
+<td>0</td>
+</tr>
+<tr>
+<td>https://apify.com/</td>
+<td>mobile</td>
+<td>ok</td>
+<td>30</td>
+<td>97</td>
+<td>79</td>
+<td>85</td>
+<td>8763</td>
+<td>0.007</td>
+<td>21165</td>
+</tr>
+<tr>
+<td>https://www.linkedin.com/in/...</td>
+<td>mobile</td>
+<td>skipped</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Each row also has <code>firstContentfulPaintMs</code>, <code>speedIndexMs</code>, <code>timeToInteractiveMs</code>, <code>serverResponseTimeMs</code>, <code>totalPageBytes</code>, <code>requestCount</code>, <code>opportunities</code> (top fixes with estimated time and bytes saved, e.g. "Reduce unused JavaScript: 910 KiB"), <code>failedAudits</code> (failed or weak checks per category, worst first), <code>warnings</code>, <code>finalUrl</code>, <code>reportUrl</code> (when HTML reports are on), <code>benchmarkIndex</code>, <code>lighthouseVersion</code>, <code>durationMs</code>, <code>error</code> and <code>auditedAt</code>. Scores are 0-100, like in Chrome.</p>
+<p><code>status</code> is <code>ok</code>, <code>partial</code> (Lighthouse could not score a category, not charged), <code>failed</code> (page did not load or Lighthouse errored, not charged), <code>skipped</code> (blocked by robots.txt, not charged) or <code>invalid</code>.</p>
+<h2>How to use</h2>
+<ol>
+<li>Paste pages into <strong>URLs</strong>, one per line (bare domains work).</li>
+<li>Pick <strong>Devices</strong>: mobile (Lighthouse's standard slow-4G phone profile), desktop, or both.</li>
+<li>Optional: limit <strong>Categories</strong>, set how many <strong>Failed checks per category</strong> to list, or turn on <strong>Save HTML reports</strong>.</li>
+<li>Run it, then export the table as CSV, Excel or JSON, or schedule it weekly to track scores over time.</li>
+</ol>
+<h2>Use cases</h2>
+<ul>
+<li><strong>SEO and agency reporting:</strong> score every client page and competitor homepage in one run.</li>
+<li><strong>Performance monitoring:</strong> schedule weekly audits of key pages and catch regressions after deploys.</li>
+<li><strong>Accessibility triage:</strong> list the failing accessibility checks across a whole set of pages.</li>
+<li><strong>Lead qualification:</strong> find businesses with slow or poorly built websites.</li>
+<li><strong>AI agents:</strong> give an agent a page's real scores and a ranked list of fixes instead of guessing from HTML.</li>
+</ul>
+<h2>Pricing</h2>
+<p><strong>$15 per 1,000 audits</strong> ($0.015 per page per device), with no start fee. Pages that fail to load, partial audits, invalid URLs and pages blocked by robots.txt are free. Platform usage is included.</p>
+<h2>For AI agents</h2>
+<p>Call it via the Apify API or MCP server with <code>{"urls": ["https://example.com"], "formFactors": ["mobile"]}</code>. You get one object per URL and device with fixed field names: branch on <code>status</code>, read the 0-100 scores, and use <code>opportunities</code> and <code>failedAudits</code> as a ready-made to-do list.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Runs open-source Lighthouse 12 in a real Chrome on Apify's servers. It does not call Google's PageSpeed Insights API, so there are no quotas or keys, but there is no Chrome UX Report field data either.</li>
+<li>Each audit uses a fresh browser, one page at a time, with 4 GB memory (Lighthouse's scores need a full CPU core). A typical page takes 15-45 seconds.</li>
+<li>Mobile uses Lighthouse's default simulated slow 4G and mid-range phone; desktop uses its desktop preset. Lab scores vary a few points between runs, as they do in Chrome.</li>
+<li>The browser identifies itself as DatasetWorksBot and follows robots.txt, including crawl-delay. Pages behind logins or captchas are reported, not worked around.</li>
+</ul>
+<h2>Data and responsibility</h2>
+<p>Lighthouse measures how a public page loads. The tool stores scores, timings and check results only: no cookies, form data or personal data from the page.</p>
+<h2>Related tools by Dataset Works</h2>
+<ul>
+<li><a href="https://apify.com/datasetworks/website-seo-audit">Website SEO Audit: Broken Links, Meta Tags &amp; Sitemap Checker</a>: crawl a whole site for on-page SEO issues.</li>
+<li><a href="https://apify.com/datasetworks/website-screenshot">Website Screenshot &amp; Visual Change Monitor</a>: screenshots of the same pages, with change detection.</li>
+<li><a href="https://apify.com/datasetworks/website-tech-stack">Website Tech Stack &amp; Company Profile Lookup</a>: see what each site is built with.</li>
+</ul>
+<p>Questions or a page that won't audit? Open an issue on this page; we reply within one working day.</p></article><p><a class="btn" href="https://apify.com/datasetworks/lighthouse-audit" rel="sponsored">Open Bulk Lighthouse Audit: Core Web Vitals, SEO &amp; Accessibility on Apify</a></p><h2>Guides</h2><ul><li><a href="/guides/run-lighthouse-audits-on-many-urls-at-once/">How to run Lighthouse audits on many URLs at once</a></li></ul></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

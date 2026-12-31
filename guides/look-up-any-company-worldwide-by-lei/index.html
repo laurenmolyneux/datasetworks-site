@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Look up any company worldwide by its LEI | Dataset Works</title><meta name="description" content="Resolve banks, suppliers and counterparties in 200+ countries to their Legal Entity Identifier, legal form, address and home-register number, or list new legal "><link rel="canonical" href="https://datasetworks.dev/guides/look-up-any-company-worldwide-by-lei/">
+<meta property="og:title" content="Look up any company worldwide by its LEI | Dataset Works"><meta property="og:description" content="Resolve banks, suppliers and counterparties in 200+ countries to their Legal Entity Identifier, legal form, address and home-register number, or list new legal "><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Look up any company worldwide by its LEI</h1><p>A Legal Entity Identifier (LEI) is the 20-character ID that banks, funds, listed companies and many importers and exporters need for trading, payments and regulatory reporting. The Global LEI register holds about 2.9 million of them across more than 200 countries, and its data is free to reuse (CC0). That makes it the easiest way to check a company outside Europe: one ID, one format, every country.</p>
+<h2>What you get</h2>
+<p><a href="/tools/european-company-registry/">Company Registry Search</a> now searches the worldwide LEI register next to the French, Norwegian and Finnish national registers. Each LEI record comes back in the same table as the national ones, with:</p>
+<ul>
+<li><code>lei</code>, <code>name</code> and <code>otherNames</code> (including transliterated names, e.g. Latin spellings of Chinese or Russian names).</li>
+<li><code>country</code>, <code>street</code>, <code>city</code>, <code>region</code> and <code>postalCode</code> of the legal address.</li>
+<li><code>legalForm</code> in plain English (e.g. "Public Limited Company", "Limited Liability Partnership") and its ISO 20275 code.</li>
+<li><code>localRegistryId</code>: the company's number in its home register, such as an Indian CIN or a South African registration number.</li>
+<li><code>status</code>, <code>incorporationDate</code>, <code>leiStatus</code> and <code>leiNextRenewal</code>, so you can spot lapsed LEIs before a trade or payment.</li>
+</ul>
+<p>Sole proprietors are skipped, and no people data is returned.</p>
+<h2>Steps</h2>
+<ol>
+<li>Open the tool on Apify. Under <strong>Countries</strong>, pick <strong>Worldwide: GLEIF LEI register</strong> (you can keep France, Norway and Finland too).</li>
+<li>To check known companies, paste their LEIs into <strong>Registry IDs</strong>. You can mix LEIs with French, Norwegian and Finnish IDs in one list.</li>
+<li>To search, type a <strong>Company name</strong> and, optionally, 2-letter ISO codes in <strong>LEI register: countries</strong> (e.g. IN, BR, MX, ZA, KE, SG).</li>
+<li>For lead lists of new entities, fill in <strong>LEI register: countries</strong> and <strong>Registered on or after</strong>, then run it daily or weekly on a schedule.</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;leiCountries&quot;: [&quot;IN&quot;, &quot;BR&quot;, &quot;MX&quot;],
+  &quot;registeredAfter&quot;: &quot;2026-11-01&quot;,
+  &quot;maxResults&quot;: 200
+}
+</code></pre>
+<h2>Ideas</h2>
+<ul>
+<li><strong>KYC and supplier onboarding:</strong> confirm a foreign counterparty exists, is active and has a current LEI.</li>
+<li><strong>Trade finance and payments:</strong> match invoices and SWIFT data to a legal entity and its home-register number.</li>
+<li><strong>Emerging-market prospecting:</strong> a weekly list of new funds, trusts and companies in India, Brazil or Mexico.</li>
+<li><strong>AI agents:</strong> give an agent one tool that answers "who is this company and where is it registered?" for any country.</li>
+</ul>
+<p>Pricing is the same as the national registers: $1.50 per 1,000 company records. This tool is not affiliated with GLEIF.</p><p><a class="btn" href="https://apify.com/datasetworks/european-company-registry" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>

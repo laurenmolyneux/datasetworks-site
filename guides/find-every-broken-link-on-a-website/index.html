@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find every broken link on a website, with the page that links to it | Dataset Works</title><meta name="description" content="Crawl a site and get one row per broken link, image or script, with its status code and the pages you need to edit, at $0.50 per 1,000 URLs checked."><link rel="canonical" href="https://datasetworks.dev/guides/find-every-broken-link-on-a-website/">
+<meta property="og:title" content="Find every broken link on a website, with the page that links to it | Dataset Works"><meta property="og:description" content="Crawl a site and get one row per broken link, image or script, with its status code and the pages you need to edit, at $0.50 per 1,000 URLs checked."><meta property="og:site_name" content="Dataset Works">
+<meta property="og:image" content="https://datasetworks.dev/logo-icon-512.png"><link rel="icon" href="/logo-icon.svg"><link rel="stylesheet" href="/style.css"></head><body>
+<header><img src="/logo-icon.svg" alt=""><a class="brand" href="/">Dataset Works</a></header>
+<main><article><h1>Find every broken link on a website, with the page that links to it</h1><p>A broken link report is only useful if it tells you where to fix it. Knowing that <code>/pricing-2023</code> returns 404 doesn't help much until you know which five pages still link to it.</p>
+<h2>What you get</h2>
+<p>Add your site to <strong>Find broken links on these sites</strong> in the <a href="/tools/url-status-redirect-checker/">Broken Link &amp; URL Status Checker</a>. It crawls the site, checks every link, image, script and stylesheet it finds (on your site and on other sites), and returns one row per unique URL:</p>
+<ul>
+<li><code>url</code>, <code>statusCode</code>, <code>category</code> and <code>broken</code> (true for 404s, 5xx errors, dead domains, timeouts, SSL errors and redirect loops).</li>
+<li><code>foundOn</code>: up to 5 pages that link to it, and <code>occurrences</code>: how many links point to it in total.</li>
+<li><code>linkText</code>: the anchor text (or image alt text), so you can find the link on the page.</li>
+<li><code>linkType</code> (<code>internal</code> or <code>external</code>) and <code>resourceType</code> (<code>link</code>, <code>image</code>, <code>script</code>, <code>stylesheet</code>).</li>
+<li><code>redirectChain</code> and <code>finalUrl</code>, so you can also spot links that go through long redirect chains.</li>
+</ul>
+<p>A per-site summary (pages crawled, URLs checked, broken links) is saved as <code>SUMMARY</code> in the run's key-value store.</p>
+<h2>Step by step</h2>
+<ol>
+<li>Put your home page (or a section such as <code>https://example.com/blog/</code>) in <strong>Find broken links on these sites</strong>.</li>
+<li>Set <strong>Max pages per site</strong> (50 by default). Every link on those pages is checked, up to <strong>Max URLs</strong>.</li>
+<li>Turn on <strong>Save only broken links</strong> to get just the problems.</li>
+<li>Run it, then sort by <code>foundOn</code> and fix each page. Schedule it weekly to catch new breakage.</li>
+</ol>
+<h2>What counts as broken</h2>
+<p>401, 403, 429 and 999 responses are reported but not marked broken: they usually mean a site (LinkedIn, for example) refused an automated visitor, not that the link is dead. Check those by hand if they matter.</p>
+<h2>Cost</h2>
+<p>$0.0005 per unique URL checked, with no start fee. A 50-page site with 400 unique links costs about $0.20. Each URL is checked once however many pages link to it.</p>
+<h2>Need a full SEO audit instead?</h2>
+<p>For titles, meta descriptions, H1s, canonicals and sitemap coverage page by page, use the <a href="/tools/website-seo-audit/">Website SEO Audit</a>. This checker is the better fit when you want a link-by-link list with every page to edit, including images and external links.</p><p><a class="btn" href="https://apify.com/datasetworks/url-status-redirect-checker" rel="sponsored">Try the tool on Apify</a></p></article></main>
+<footer><p>Dataset Works builds data tools that do one job well, from public business data only. Tools run on the <a href="https://apify.com" rel="sponsored">Apify</a> platform, which handles accounts and billing. Questions or bugs: open an issue on the tool's Apify page.</p><p>© 2026 Dataset Works</p></footer>
+</body></html>
